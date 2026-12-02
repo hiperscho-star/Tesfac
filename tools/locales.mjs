@@ -86,7 +86,7 @@ export const translations = [
 ["Measurement of rupture pressure and location of specimen failure","Pomiar ciśnienia rozerwania i określenie miejsca zniszczenia próbki","試験体破損時の破裂圧力と破損位置の評価"],
 ["Test conditions and comparison criteria based on specimen specifications","Warunki badań i kryteria porównania zależne od specyfikacji próbki","試験体仕様に応じた試験条件と比較基準の適用"],
 ["Chamber design and fabrication based on relevant standards, the maximum burst pressure and structural analysis","Projekt i wykonanie komory na podstawie właściwych norm, maksymalnego ciśnienia rozerwania i analizy konstrukcji","国内外基準と最大破裂圧力を考慮し、構造計算・解析を経てチャンバーを製作"],
-["Test chamber interior","Wnętrze komory badawczej","試験室内部"],
+["Burst Chamber","Komora do prób rozerwania","破裂試験チャンバー"],
 ["Scope of Analysis","Zakres analizy","検討範囲"],
 ["Strength and deformation calculations for cylindrical tanks and safety chambers","Obliczenia wytrzymałości i odkształceń zbiorników cylindrycznych i komór bezpieczeństwa","円筒形タンク・安全チャンバーの強度と変形の計算"],
 ["Structural analysis of complex geometry and loading, including support frames and joints","Analiza konstrukcji o złożonej geometrii i obciążeniach, w tym ram wsporczych i połączeń","支持フレーム・締結部など複雑な形状や荷重条件を構造解析で検討"],
