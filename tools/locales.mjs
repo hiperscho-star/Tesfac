@@ -123,4 +123,8 @@ export const translations = [
 ["FormSubmit processes your details to deliver your inquiry and enable a reply.","FormSubmit przetwarza podane dane w celu dostarczenia zapytania i umożliwienia odpowiedzi.","お問い合わせの送信と返信のため、入力情報はFormSubmitを通じて処理されます。"],
 ["FormSubmit privacy policy","Polityka prywatności FormSubmit","FormSubmitプライバシーポリシー"],
 ["Send","Wyślij","送信"]
+,
+["TESFAC Capabilities","Kompetencje TESFAC","TESFACの技術力"],
+["Manufacturing Equipment","Urządzenia produkcyjne","製作設備"],
+["Manufacturing Equipment | TESFAC","Urządzenia produkcyjne | TESFAC","製作設備 | TESFAC"]
 ];
