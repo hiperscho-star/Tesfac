@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><title>TESFAC｜複合材圧力容器の製造工程と設計技術</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Geist:wght@500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f7f6f2;
+  --surface: #fff;
+  --ink: #191b1a;
+  --muted: #555953;
+  --line: #dddcd5;
+  --accent: #f9864c;
+  --accent-dark: #a84017;
+  --dark: #222623;
+  --type: "Kantumruy Pro", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--type);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.58;
+  overflow-wrap: break-word;
+}
+* { box-sizing: border-box; }
+body { margin: 0; text-align: left; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+figure, p, h1, h2, h3 { margin: 0; }
+h1, h2, h3 { line-height: 1.14; word-break: keep-all; }
+a:focus-visible { outline: 3px solid #b24c22; outline-offset: 4px; }
+svg { display: block; flex-shrink: 0; width: 20px; height: 20px; }
+.shell { width: min(100% - 104px, 1300px); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -7rem; padding: .6rem 1rem; background: white; z-index: 5; }
+.skip:focus { top: .5rem; }
+.topbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.topbar-inner { min-height: 90px; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
+.brand { width: max-content; }
+.wordmark { display: inline-flex; align-items: center; gap: 15px; font: 800 51px/.9 "Geist", sans-serif; letter-spacing: -.095em; }
+.brand-symbol { width: 46.5px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 4.5px; transform: skew(-20deg); }
+.brand-symbol i { width: 7.5px; background: #ed783e; display: block; height: 34.5px; }
+.brand-symbol i:nth-child(2) { height: 25.5px; }
+.brand-symbol i:nth-child(3) { height: 16.5px; }
+.topbar-inner > nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 clamp(12px, 2vw, 30px); font-size: .94rem; font-weight: 700; white-space: nowrap; }
+.topbar-inner > nav a { padding: .5rem 0; }
+.topbar-inner > nav a:hover, .topbar-inner > nav [aria-current] { color: var(--accent-dark); }
+.button { display: inline-flex; gap: 11px; align-items: center; justify-content: center; min-height: 49px; padding: 0 17px; font-size: .92rem; font-weight: 700; white-space: nowrap; }
+.button-contact { border: 1px solid var(--ink); justify-self: end; }
+.button-contact:hover { background: var(--ink); color: white; }
+.button-primary { background: var(--accent); border: 1px solid transparent; color: var(--ink); }
+.button-primary:hover { background: #ffa476; }
+.button-primary svg { margin-left: 13px; }
+.hero { min-height: 555px; display: grid; grid-template-columns: 42% 58%; padding-block: 44px 51px; }
+.hero-copy { padding: 53px 30px 43px 0; align-self: center; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font: 700 .98rem/1.25 var(--label); letter-spacing: .16em; }
+.eyebrow > span, .hero-visual figcaption span { display: inline-block; width: 8px; height: 8px; flex: 0 0 8px; background: #ed783e; }
+.hero h1, .guide-hero h1 { letter-spacing: -.09em; margin: 21px 0 23px; font-weight: 800; }
+.hero h1 { font-size: clamp(1.38rem, 2.47vw, 2.49rem); }
+h1 > span { color: #e97239; }
+.hero-description { max-width: 32ch; color: var(--muted); font-size: 1.05rem; line-height: 1.75; word-break: keep-all; margin-bottom: 29px; }
+.hero-visual { min-width: 0; min-height: 100%; position: relative; isolation: isolate; background: #c8c7bb; }
+.hero-visual img { width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: 47% 53%; }
+.hero-visual figcaption { position: absolute; z-index: 1; bottom: 18px; right: 18px; padding: 9px 13px; background: #1f2220; color: #fff; font-size: .78rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.hero-visual figcaption span { width: 6px; height: 6px; flex-basis: 6px; }
+.catalog { background: var(--dark); color: #fff; padding: 48px 0 63px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 27px; }
+.section-heading h2, .contact h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); letter-spacing: -.067em; margin-top: 10px; }
+.catalog .eyebrow { color: #ffac82; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid currentColor; font-weight: 700; font-size: .89rem; white-space: nowrap; }
+.text-link svg { width: 17px; height: 17px; }
+.catalog .text-link:hover { color: #ffad84; }
+.catalog-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.card { background: #303430; min-width: 0; }
+.card a { display: flex; flex-direction: column; height: 100%; }
+.card a:hover { background: #3d433d; }
+.card-photo { overflow: hidden; aspect-ratio: 1.53; background: #595c55; }
+.card-photo img { height: 100%; object-fit: cover; transition: transform .25s ease; }
+.card a:hover img { transform: scale(1.05); }
+.card-body { padding: 16px 15px 13px; display: flex; flex-direction: column; flex: 1; }
+.card-kicker { color: #ffac82; font: 600 .83rem/1.2 var(--label); letter-spacing: .085em; }
+.card h3 { font-size: clamp(1rem, 1.55vw, 1.45rem); letter-spacing: -.045em; margin: 8px 0; }
+.card-description { font-size: .82rem; color: #e0e0d7; margin-bottom: 16px; word-break: keep-all; }
+.card-action { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #61665d; margin-top: auto; font-size: .78rem; font-weight: 700; }
+.card-action svg { width: 16px; height: 16px; }
+.contact { padding: 61px 0; border-bottom: 1px solid var(--line); }
+.contact-inner { display: flex; gap: 22px; justify-content: space-between; align-items: center; }
+.contact-inner h2 + p { margin-top: 12px; color: var(--muted); }
+.contact-actions { display: grid; justify-items: end; gap: 10px; }
+.contact-actions address { color: var(--muted); font-size: .83rem; font-style: normal; }
+.footer { padding: 24px 0; }
+.footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; }
+.footer .wordmark { font-size: 40.5px; }
+.footer .brand-symbol { scale: .85; }
+.footer p { color: var(--muted); font-size: .85rem; }
+.footer p span { margin: 0 .28em; }
+
+.guide-hero { padding: 29px 0 44px; border-bottom: 1px solid var(--line); }
+.back-link { border-bottom: 0; color: var(--muted); margin-bottom: 26px; }
+.back-link svg { transform: rotate(180deg); }
+.guide-hero h1 { margin: 8px 0 12px; font-size: clamp(2.8rem, 5.6vw, 5rem); }
+.guide-hero h1 + p { color: var(--muted); }
+.guide-layout { display: grid; grid-template-columns: minmax(150px, 225px) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); padding-block: 38px 66px; }
+.guide-index nav { position: sticky; top: 24px; border-top: 2px solid var(--ink); }
+.guide-index p { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 12px 0 6px; }
+.guide-index a { min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); font-size: .91rem; font-weight: 700; }
+.guide-index svg, .guide-note svg { width: 15px; height: 15px; }
+.guide-index a:hover, .guide-note a:hover { color: var(--accent-dark); }
+.guide-note { background: #eeece4; border-left: 3px solid #d85f2b; padding: 16px 19px; margin-bottom: 30px; font-size: .9rem; }
+.guide-note p { margin: 3px 0 7px; }
+.guide-note ul { margin: 4px 0 0; padding-left: 20px; }
+.guide-note li + li { margin-top: 4px; }
+.guide-note a { display: inline-flex; gap: 4px; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.guide-section { padding: 34px 0 36px; border-top: 1px solid var(--line); scroll-margin-top: 18px; }
+.guide-section:last-child { padding-bottom: 0; }
+.guide-section:target { border-top-color: #d85f2b; }
+.guide-section h2 { margin: 9px 0 22px; font-size: clamp(1.9rem, 3.9vw, 3rem); letter-spacing: -.07em; }
+.guide-section h3 { font-size: 1.04rem; margin-bottom: 7px; }
+.guide-section p:not(.eyebrow) { color: var(--muted); word-break: keep-all; }
+.guide-overview { display: grid; grid-template-columns: 1fr 36%; gap: 25px; margin-bottom: 25px; }
+.guide-overview img { aspect-ratio: 1.6; object-fit: cover; }
+.guide-overview figcaption { font-size: .77rem; color: var(--muted); margin-top: 4px; }
+.guide-section dl { margin: 0 0 24px; }
+.guide-section dl div { display: grid; grid-template-columns: minmax(90px, 22%) 1fr; gap: 12px; border-bottom: 1px solid var(--line); padding: 9px 0; }
+.guide-section dt { font-size: .89rem; font-weight: 700; }
+.guide-section dd { margin: 0; color: var(--muted); font-size: .9rem; word-break: keep-all; }
+.guide-layout + .contact { border-top: 1px solid var(--line); }
+
+@media (max-width: 1050px) {
+  .shell { width: calc(100% - 64px); }
+  .hero { min-height: 488px; }
+  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card h3 { font-size: 1.24rem; }
+}
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 36px); }
+  .topbar-inner { min-height: 0; grid-template-columns: 1fr auto; gap: 8px 14px; padding-block: 13px 3px; }
+  .topbar-inner > nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; border-top: 1px solid var(--line); gap: 24px; }
+  .topbar-inner > nav a { padding: 10px 0; }
+  .topbar .button-contact { min-height: 40px; padding-inline: 9px; gap: 5px; }
+  .topbar .wordmark { font-size: 46.5px; }
+  .hero { display: flex; flex-direction: column; padding-block: 27px 32px; min-height: auto; gap: 24px; }
+  .hero-copy { padding: 8px 0 0; align-self: start; }
+  .hero h1 { font-size: clamp(1.33rem, 5.33vw, 1.93rem); margin: 13px 0 15px; }
+  .hero-description { margin-bottom: 20px; font-size: .97rem; }
+  .hero-visual { min-height: 0; aspect-ratio: 1.45; }
+  .hero-visual figcaption { bottom: 10px; right: 10px; }
+  .catalog, .contact { padding-block: 34px; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card-body { padding: 12px 10px; }
+  .card h3 { font-size: 1.07rem; }
+  .card-kicker { font-size: .73rem; }
+  .card-description { font-size: .8rem; }
+  .contact-inner { flex-direction: column; align-items: flex-start; }
+  .contact-actions { justify-items: start; }
+  .contact-actions .button { justify-self: start; }
+  .footer-inner { gap: 12px; }
+    .guide-hero { padding: 19px 0 26px; }
+  .back-link { margin-bottom: 17px; }
+  .guide-layout { grid-template-columns: 1fr; gap: 22px; padding-block: 24px 38px; }
+  .guide-index nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 15px; }
+  .guide-index p { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+  .guide-overview { grid-template-columns: 1fr; gap: 12px; }
+  .guide-overview img { aspect-ratio: 1.9; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; } }
+
+.product-intro { padding-block: clamp(32px, 5vw, 64px); border-top: 1px solid var(--line); }
+.product-intro-inner { display: grid; align-items: start; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 24px; }
+.product-intro .section-heading { margin-bottom: 0; }
+.product-intro-copy { display: grid; gap: 12px; color: var(--muted); word-break: keep-all; }
+.product-intro-copy a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.guide-section p + h3 { margin-top: 20px; }
+@media (max-width: 700px) {
+  .product-intro-inner { grid-template-columns: 1fr; gap: 12px; }
+  .topbar-inner > nav { flex-wrap: wrap; column-gap: 16px; row-gap: 0; }
+}
+
+#structural .guide-overview { grid-template-columns: 1fr; gap: 14px; }
+.analysis-figure { margin: 0; }
+.analysis-figure img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.analysis-figure figcaption { color: var(--muted); font-size: .77rem; margin-top: 4px; }
+.calculation-figure { margin-bottom: 24px; }
+.card a[href$="#structural"] img { object-fit: contain; background: #fafafa; }
+
+.equipment-copy { display: grid; gap: 12px; }
+.equipment-copy a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.equipment-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.equipment-photos img { aspect-ratio: 4 / 3; object-fit: contain; background: #efeee8; }
+.equipment-photos figcaption { margin-top: 6px; color: var(--muted); font-size: .86rem; }
+@media (max-width: 520px) {
+  .equipment-photos { grid-template-columns: 1fr; }
+}
+
+.test-service { background: #f7b692; padding-block: 28px; }
+.test-service-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.test-service h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); margin-bottom: 8px; letter-spacing: -.05em; }
+.test-service p { word-break: keep-all; }
+
+.topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.language-switch { display: flex; border: 1px solid var(--line); }
+.language-switch a { padding: 8px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.language-switch a[aria-current] { background: var(--ink); color: white; }
+.company-intro {
+  background: #daeffa url("images/company-circuit-board.jpg") right center / auto 100% no-repeat;
+  background-image: linear-gradient(90deg, #e3f4fc 0%, #e3f4fc 47%, #d5edfae8 61%, #cceafa30 100%), url("images/company-circuit-board.jpg");
+  background-size: cover, auto 100%;
+  padding-block: clamp(32px, 6vw, 82px);
+}
+.company-copy { max-width: 62ch; display: grid; gap: 14px; word-break: keep-all; }
+.company-copy h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); letter-spacing: -.067em; margin-bottom: 5px; }
+.footer-brand { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.footer-brand-name { font-weight: 700; font-size: .82rem; }
+.footer-details { font-style: normal; }
+.footer-details p + p { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.footer-details p span { margin: 0; }
+@media (max-width: 1030px) {
+  .topbar-inner { grid-template-columns: 1fr auto; padding-block: 12px 3px; gap: 8px 14px; }
+  .topbar-inner > nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .company-intro { background-image: linear-gradient(#e3f4fcfa, #e3f4fce6), url("images/company-circuit-board.jpg"); }
+}
+@media (max-width: 430px) {
+  .topbar-actions { gap: 6px; }
+  .topbar-actions .button svg { display: none; }
+  .topbar .wordmark { font-size: clamp(31px, 10vw, 46.5px); gap: 6px; }
+  .topbar .brand-symbol { width: 36px; }
+  .language-switch a { padding-inline: 5px; }
+}
+
+main p:not(.eyebrow, .card-kicker, .card-description), .guide-section dd {
+  text-align: justify;
+  text-align-last: start;
+}
+
+.detail-list { margin: 0; padding-inline-start: 1.25em; text-align: start; }
+.detail-list li + li { margin-top: .32em; }
+.detail-list.testing-summary { margin-bottom: 20px; }
+.guide-section .detail-list, .guide-hero .detail-list, .contact .detail-list { color: var(--muted); }
+.detail-list a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.contact h2 + .detail-list { margin-top: 12px; }
+
+.inquiry-page { padding-block: clamp(30px, 6vw, 72px); }
+.inquiry-page h1 { margin: 0 0 24px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
+.inquiry-form { max-width: 780px; }
+.inquiry-fields { border-top: 2px solid var(--ink); }
+.inquiry-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 28%) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inquiry-row label { font-weight: 700; padding-block: 9px; }
+.inquiry-row input, .inquiry-row textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #858781;
+  border-radius: 2px;
+}
+.inquiry-row [readonly] { background: #eae9e2; }
+.inquiry-row textarea { resize: vertical; }
+.inquiry-row small { grid-column: 2; margin-top: 4px; color: var(--muted); }
+.inquiry-form :is(input, textarea, button):focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.inquiry-form .inquiry-privacy { margin-block: 16px; text-align: start; font-size: .9rem; color: var(--muted); }
+.inquiry-privacy a { text-decoration: underline; }
+.inquiry-form button { cursor: pointer; }
+@media (max-width: 540px) {
+  .inquiry-row { grid-template-columns: 1fr; gap: 4px; }
+  .inquiry-row label { padding-block: 0; }
+  .inquiry-row small { grid-column: 1; }
+}
+
+.language-switch { flex-wrap: wrap; }
+.language-switch a { text-align: center; }
+html:lang(ja) { line-break: strict; }
+@media (max-width: 700px) {
+  .topbar-actions { flex-wrap: wrap; }
+  .language-switch { justify-content: flex-end; }
+}
+@media (max-width: 430px) {
+  .topbar-actions { flex-direction: column-reverse; align-items: flex-end; }
+}
+ 
+.draft-banner{font-size:.78rem;background:#e9e6de;text-align:center;padding:7px 16px;color:#5e5d55;}
+.cv-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:46px;padding-block:55px 58px;align-items:center}.cv-hero h1{font-size:clamp(2rem,4.3vw,3.42rem);letter-spacing:-.065em;line-height:1.16;margin:16px 0 20px}.cv-hero p:not(.eyebrow){font-size:1.05rem;color:var(--muted);line-height:1.82;word-break:keep-all;max-width:58ch}.cv-hero .button{margin-top:24px}.tech-figure{background:#fff;border:1px solid var(--line);padding:18px 20px}.tech-figure svg{width:100%;height:auto}.tech-figure figcaption{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}.cv-section{padding:48px 0 55px;border-top:1px solid var(--line)}.cv-section h2{font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.055em;margin:8px 0 12px}.cv-section .lede{color:var(--muted);max-width:76ch;margin-bottom:24px;word-break:keep-all}.cv-process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cv-step{background:#fff;border:1px solid var(--line);padding:17px 16px 19px;min-width:0}.cv-step svg{width:100%;height:auto;max-height:90px;margin:7px 0 13px}.cv-step .step-no{font:700 1.3rem var(--label);letter-spacing:.06em;color:var(--accent-dark)}.cv-step h3{font-size:1.03rem;margin:8px 0}.cv-step p{font-size:.85rem;color:var(--muted);word-break:keep-all}.cv-dark{padding:45px 0 50px;background:var(--dark);color:#fff}.cv-dark h2{font-size:clamp(1.65rem,3vw,2.3rem);margin:10px 0 18px;letter-spacing:-.045em}.cv-dark .eyebrow{color:#ffac82}.cv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cv-card{padding:21px;border:1px solid #53594f;background:#303430}.cv-card h3{font-size:1.1rem;margin:7px 0 10px}.cv-card p{color:#dddcd5;font-size:.92rem;word-break:keep-all}.cv-card .tag{color:#ffac82;font:700 .86rem var(--label);letter-spacing:.08em}.cv-note{font-size:.81rem;margin-top:15px;color:var(--muted)}.cv-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:40px}.cv-cta h2{font-size:clamp(1.3rem,2.8vw,2.05rem);margin-bottom:12px;letter-spacing:-.05em}.cv-cta p{color:var(--muted);word-break:keep-all}.cv-nav-current{color:var(--accent-dark);border-bottom:2px solid var(--accent)}.series{font-size:.78rem;color:var(--accent-dark);font-weight:700;letter-spacing:.06em;margin-bottom:6px}.cv-figure-title{font-weight:700;font-size:.9rem;margin-bottom:4px}.cv-caption{color:var(--muted);font-size:.8rem;margin-top:10px;}
+@media(max-width:900px){.cv-hero{grid-template-columns:1fr;gap:24px;padding-block:34px}.cv-process{grid-template-columns:repeat(3,1fr)}.cv-grid{grid-template-columns:1fr}.cv-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.cv-process{grid-template-columns:1fr 1fr}.cv-step{padding:12px}.cv-step p{font-size:.8rem}.tech-figure{padding:9px}.cv-hero h1{font-size:2.1rem}.cv-step:last-child{grid-column:1/-1}.cv-section{padding:36px 0}}.cv-metrics{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 5px}.cv-metric{min-width:150px;background:#fff;border:1px solid var(--line);padding:12px 15px}.cv-metric strong{display:block;color:var(--accent-dark);font:700 1.9rem/.95 var(--label);letter-spacing:.01em}.cv-metric span{font-size:.78rem;font-weight:700;color:var(--muted);display:block;margin-top:6px}.cv-cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cv-cap{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:35% 65%;align-items:stretch;min-width:0}.cv-cap:last-child{grid-column:1/-1;grid-template-columns:22% 78%}.cv-cap-visual{background:#edf0ec;display:flex;flex-direction:column;justify-content:center;padding:12px}.cv-cap-visual svg{width:100%;height:auto;max-height:155px}.cv-cap-visual figcaption{text-align:center;color:#68736f;font-size:.65rem;margin-top:4px}.cv-cap-body{padding:21px}.cv-cap-body h3{font-size:1.25rem;letter-spacing:-.04em;margin:8px 0 12px}.cv-cap-body p:not(.cv-cap-tag){font-size:.91rem;line-height:1.72;color:var(--muted);word-break:keep-all}.cv-cap-tag{font:700 .8rem var(--label);letter-spacing:.08em;color:var(--accent-dark)}.cv-cap-key{margin-top:15px;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--accent-dark);word-break:keep-all}.cv-standards-note{font-size:.75rem;color:var(--muted);margin-top:16px;line-height:1.65}.cv-standards-note a{text-decoration:underline;text-underline-offset:3px}.cv-hero{padding-block:45px 48px}.cv-hero h1{font-size:clamp(2.1rem,4.3vw,3.42rem)}@media(max-width:1050px){.cv-cap{grid-template-columns:1fr}.cv-cap:last-child{grid-template-columns:1fr}.cv-cap-visual svg{max-height:105px}.cv-cap-visual{padding:9px}}@media(max-width:640px){.cv-cap-grid{grid-template-columns:1fr}.cv-cap:last-child{grid-column:auto}.cv-metric{min-width:125px}.cv-cap-body{padding:17px}}.cv-cap-more{display:inline-block;color:var(--accent-dark);font-size:.82rem;font-weight:700;margin-top:12px;border-bottom:1px solid currentColor;padding-bottom:2px}.cv-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.cv-subnav a{padding:7px 11px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:700;white-space:normal}.cv-subnav a[aria-current]{background:var(--dark);border-color:var(--dark);color:white}.cv-detail{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;padding-block:30px}.cv-detail h1{font-size:clamp(2rem,4vw,3.05rem);margin:14px 0;letter-spacing:-.055em}.cv-detail p{color:var(--muted);line-height:1.8;word-break:keep-all}.cv-detail h2{font-size:1.35rem;margin:9px 0}.cv-detail-panel{padding:24px;background:#fff;border:1px solid var(--line);margin-bottom:20px}.cv-detail-panel h2{font-size:1.35rem;margin-bottom:12px}.cv-detail-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cv-detail-point{border-left:3px solid var(--accent);padding:12px 16px;background:#fff}.cv-detail-point h3{font-size:1rem;margin-bottom:8px}.cv-detail-point p{color:var(--muted);font-size:.9rem;word-break:keep-all}.cv-detail-result{margin-top:22px;color:var(--muted);font-weight:600;word-break:keep-all}.cv-detail-block{padding-block:35px;border-top:1px solid var(--line)}.cv-detail-block h2{font-size:1.55rem;margin:8px 0 14px}.cv-detail-block .cv-detail-lead{margin-bottom:18px;color:var(--muted);word-break:keep-all}.cv-pagination{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:20px;border-top:1px solid var(--line)}@media(max-width:720px){.cv-detail{grid-template-columns:1fr;gap:14px}.cv-detail-points{grid-template-columns:1fr}.cv-detail-panel{padding:16px}.cv-pagination{flex-direction:column}}.cv-photo-section{padding:25px 0 30px}.cv-photo-section h3{font-size:1.2rem;margin-bottom:12px;letter-spacing:-.035em}.cv-photo-frame{background:#fff;border:1px solid var(--line);padding:12px;max-width:900px;margin:0 auto 14px}.cv-photo-frame img{width:100%;max-height:560px;object-fit:contain;display:block}.cv-photo-frame figcaption{font-size:.83rem;color:var(--muted);line-height:1.6;margin:10px 3px 2px;word-break:keep-all}.cv-photo-frame figcaption a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:2px}.cv-photo-kicker{font:700 .85rem var(--label);letter-spacing:.12em;color:var(--accent-dark);margin-bottom:6px}.cv-photo-section .cv-photo-note{font-size:.79rem;color:var(--muted);margin-top:10px;word-break:keep-all}.cv-analysis-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:920px;margin:auto}.cv-analysis-grid .cv-photo-frame{margin:0;width:100%}.cv-analysis-grid .cv-photo-frame img{max-height:460px}.cv-standard-sources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;font-size:.77rem}.cv-standard-sources a{border:1px solid var(--line);padding:9px;background:#fff;color:var(--accent-dark);text-align:center}.cv-standard-sources a:hover{text-decoration:underline}@media(max-width:650px){.cv-standard-sources{grid-template-columns:repeat(2,1fr)}.cv-photo-frame{padding:8px}.cv-photo-section{padding:18px 0}}</style><style id="cv-standards-cover-layout">
+.cv-standards-cover-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.cv-standards-cover-cell{min-width:0;text-align:center}
+.cv-standards-cover-crop{width:100%;aspect-ratio:425/598;background-image:var(--standards-cover-image);background-size:400% auto;background-repeat:no-repeat}
+.cv-standards-cover-label{display:block;font-weight:700;font-size:clamp(.72rem,1.5vw,.9rem);line-height:1.35;margin:12px 0 3px;color:#263639}
+@media(max-width:560px){.cv-standards-cover-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}}
+</style>
+<style id="cv-localization">
+html[lang="ja"]{--type:"Yu Gothic","Meiryo",system-ui,sans-serif;--label:"Yu Gothic","Meiryo",sans-serif}
+html[lang="pl"],html[lang="en"]{--type:"Geist","Segoe UI",Arial,sans-serif}
+html[lang="pl"] .cv-hero h1,html[lang="en"] .cv-hero h1{letter-spacing:-.045em;font-size:clamp(1.85rem,3.5vw,3rem)}
+html[lang="ja"] .cv-hero h1{letter-spacing:-.035em}
+.cv-hero>div,.cv-hero>figure,.cv-cap-body,.cv-detail-point{min-width:0}
+.cv-hero p:not(.eyebrow),.cv-cap-body p,.cv-detail-lead,.cv-detail-point p,.cv-photo-frame figcaption{word-break:normal;overflow-wrap:break-word}
+.cv-standards-cover-cell .cv-kgs-localized{width:100%;aspect-ratio:425/598;display:flex;flex-direction:column;border:1px solid #d8d8d4;background:#fff;overflow:hidden}
+.cv-kgs-original-art{width:100%;aspect-ratio:425/243;background-image:var(--standards-cover-image);background-size:400% auto;background-position:100% top;background-repeat:no-repeat;flex-shrink:0}
+.cv-kgs-translated-title{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.42em;padding:5px 6px;flex:1;font-size:clamp(.48rem,.9vw,.69rem);line-height:1.3;color:#20231f}
+.cv-kgs-translated-title strong{font-size:1.02em;line-height:1.3;overflow-wrap:anywhere}
+.cv-kgs-translated-title small{font-size:.74em;color:#60625e;line-height:1.25}
+.cv-kgs-translated-title span{color:#af531d;font-size:.8em;font-weight:700}
+@media(max-width:560px){.cv-kgs-translated-title{font-size:clamp(.58rem,2vw,.75rem)}}
+</style>
+<style id="cv-public-reference-cards">
+.cv-reference-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cv-reference-card{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-height:195px;padding:18px 12px 14px;border:1px solid #d5dad6;background:#f6f7f5;text-align:center;color:var(--ink);transition:border-color .2s,background .2s;overflow-wrap:anywhere}
+.cv-reference-card:hover,.cv-reference-card:focus-visible{background:#fff;border-color:var(--accent-dark)}
+.cv-reference-card strong{color:var(--dark);font-size:1.08rem;line-height:1.3;letter-spacing:-.02em}
+.cv-reference-card p{color:var(--muted);font-size:.82rem;line-height:1.5;margin:0}
+.cv-reference-card small{color:var(--accent-dark);font-weight:700;font-size:.78rem}
+@media(max-width:760px){.cv-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.cv-reference-grid{grid-template-columns:1fr}}
+</style>
+<meta name="description" content="TESFACの20年以上にわたる複合材圧力容器の設計・製造経験。アルミニウムライナー、フィラメントワインディング、圧力試験、Abaqus構造解析、認証対応。"><link rel="canonical" href="https://tesfac.sugarysloth515.chatgpt.site/composite-ja.html"><link rel="alternate" hreflang="ko" href="https://tesfac.sugarysloth515.chatgpt.site/composite.html"><link rel="alternate" hreflang="en" href="https://tesfac.sugarysloth515.chatgpt.site/composite-en.html"><link rel="alternate" hreflang="pl" href="https://tesfac.sugarysloth515.chatgpt.site/composite-pl.html"><link rel="alternate" hreflang="ja" href="https://tesfac.sugarysloth515.chatgpt.site/composite-ja.html"><link rel="alternate" hreflang="x-default" href="https://tesfac.sugarysloth515.chatgpt.site/composite.html">
+</head>
+<body>
+<header class="topbar"><div class="shell topbar-inner">
+  <a class="brand" href="ja.html" aria-label="TESFAC ホーム"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
+  <nav aria-label="メインメニュー">
+    <a href="ja.html#company">会社紹介</a>
+    <a href="ja.html#products">製品紹介</a>
+    <a href="ja.html#equipment">設計ラインアップ</a>
+    <a href="guide-ja.html">設備一覧</a>
+    <a class="cv-nav-current" aria-current="page" href="composite-ja.html">複合材圧力容器</a>
+    <a href="inquiry-ja.html">お問い合わせ</a>
+  </nav>
+  <div class="topbar-actions">
+    <a class="button button-contact" href="inquiry-ja.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>メールでのお問い合わせ</span></a>
+    <nav class="language-switch" aria-label="言語選択"><a href="composite.html" lang="ko" hreflang="ko" aria-label="韓国語">KO</a><a href="composite-en.html" lang="en" hreflang="en" aria-label="英語">EN</a><a href="composite-pl.html" lang="pl" hreflang="pl" aria-label="ポーランド語">PL</a><a href="composite-ja.html" lang="ja" hreflang="ja" aria-label="日本語" aria-current="page">日本語</a></nav>
+  </div>
+</div></header>
+<main id="main">
+<section class="shell cv-hero">
+<div><p class="eyebrow"><span></span> TESFAC / 複合材圧力容器</p><div class="series" style="margin-top:14px">複合材圧力容器のエンジニアリング</div>
+<h1>複合材圧力容器の製造工程<br>と設計技術<span>.</span></h1>
+<p>TESFACは、0.2 Lの小型から200 Lの大型までの複合材圧力容器を対象に、アルミニウムライナーの製造工程からフィラメントワインディングまで幅広く対応し、生産設備の設置・製作、量産、性能試験、構造解析の分野で20年以上の豊富な実務経験を有しています。</p>
+<p style="margin-top:14px">Type III空気呼吸器（SCBA）用容器をはじめとする多様な複合材圧力容器の開発において、製造工程、構造安全性、国内外の認証要求事項まで総合的に検討します。</p>
+<div class="cv-metrics"><div class="cv-metric"><strong>20年以上</strong><span>複合材圧力容器に関する実務経験</span></div><div class="cv-metric"><strong>0.2–200 L</strong><span>小型から大型までの対応経験</span></div></div>
+<a class="button button-primary" href="#consulting">専門技術分野を見る <span aria-hidden="true">↓</span></a></div>
+<figure class="tech-figure"><p class="cv-figure-title">Type III容器の構造概念図</p>
+<svg viewBox="0 0 720 380" role="img" aria-label="複合材圧力容器の一般的な外形、金属ライナーおよび複合材外層の概念図（縮尺なし）"><defs><linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c5d1d8"/><stop offset=".5" stop-color="#f1f3f4"/><stop offset="1" stop-color="#8b9ca8"/></linearGradient><linearGradient id="co" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#555b58"/><stop offset=".48" stop-color="#2b302f"/><stop offset="1" stop-color="#151918"/></linearGradient><pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 2L2-2M0 10L10 0M8 12L12 8" stroke="#c3cac7" opacity=".22" stroke-width="2"/></pattern></defs>
+<rect x="14" y="14" width="692" height="352" rx="10" fill="#f5f6f4"/><path d="M71 180H656" stroke="#bfc5c0" stroke-dasharray="6 6"/>
+<path d="M126 180C126 127 156 99 210 99H492C545 99 581 122 599 145H638V215H599C581 238 545 261 492 261H210C156 261 126 233 126 180Z" fill="url(#al)" stroke="#5c7180" stroke-width="2"/>
+<path d="M115 180C115 118 154 84 210 84H492C546 84 585 111 609 145L597 149C578 127 540 101 491 101H210C164 101 132 128 132 180Z" fill="url(#co)"/>
+<path d="M115 180C115 118 154 84 210 84H492C546 84 585 111 609 145L597 149C578 127 540 101 491 101H210C164 101 132 128 132 180Z" fill="url(#weave)"/>
+<path d="M210 108H492C543 108 564 129 583 150L583 180H149C149 135 171 108 210 108Z" fill="#eef1f2" opacity=".66"/>
+<path d="M133 180H638" stroke="#6c7e86" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M300 87L270 47H127" fill="none" stroke="#d46c3b" stroke-width="2"/><circle cx="300" cy="87" r="4" fill="#d46c3b"/><text x="125" y="36" font-size="18" font-weight="700" fill="#222623" font-family="Yu Gothic, Meiryo, Arial, sans-serif">複合材外層</text>
+<path d="M341 242L317 310H164" fill="none" stroke="#536c7c" stroke-width="2"/><circle cx="341" cy="242" r="4" fill="#536c7c"/><text x="164" y="339" font-size="18" font-weight="700" fill="#222623" font-family="Yu Gothic, Meiryo, Arial, sans-serif">アルミニウムライナー</text>
+<path d="M616 159L651 72H542" fill="none" stroke="#536c7c" stroke-width="2"/><circle cx="616" cy="159" r="4" fill="#536c7c"/><text x="543" y="63" font-size="18" font-weight="700" fill="#222623" font-family="Yu Gothic, Meiryo, Arial, sans-serif">ボス部</text>
+<text x="687" y="347" font-size="13" text-anchor="end" fill="#68726b" font-family="Yu Gothic, Meiryo, sans-serif">概念図／縮尺なし</text></svg>
+</figure>
+</section>
+<section class="cv-section" id="consulting"><div class="shell">
+<p class="eyebrow"><span></span> 主要技術分野</p><h2>複合材圧力容器の全工程にわたる技術</h2><p class="lede">設計から製造工程の構築、量産、構造解析、性能試験、認証対応まで。実務における重要な検討分野をご紹介します。</p>
+<nav class="cv-subnav" aria-label="複合材圧力容器の技術分野"><a href="#main" aria-current="page">技術概要</a><a href="#detail-liner">アルミニウムライナー製造工程</a><a href="#detail-winding">フィラメントワインディング製造工程</a><a href="#detail-testing">耐圧・破裂・繰返し加圧試験</a><a href="#detail-analysis">複合材圧力容器の構造解析</a><a href="#detail-certification">国内外の認証・技術検討</a></nav><div class="cv-cap-grid" style="margin-top:16px"><article class="cv-cap"><figure class="cv-cap-visual"><svg viewBox="0 0 310 140" role="img" aria-label="アルミニウムライナー製造工程の概念図"><g stroke="#71848e" stroke-width="2" fill="#c7d1d5"><ellipse cx="58" cy="68" rx="32" ry="15"/><path d="M87 25v44q0 22 28 22t28-22V25" fill="#b8c5ca"/><ellipse cx="115" cy="25" rx="28" ry="10" fill="#e7ecee"/><path d="M159 25H224Q248 25 260 59L271 64V76H260Q248 110 224 110H159Z" fill="#c7d1d5"/></g><path d="M44 95H258" stroke="#e17b47" stroke-width="2" stroke-dasharray="5 5"/></svg><figcaption style="text-align:center">工程・技術検討の概念図</figcaption></figure><div class="cv-cap-body"><p class="cv-cap-tag">01 / ライナー製造</p><h3>アルミニウムライナー製造工程</h3><p>素材選定、深絞り・しごき加工、ドーム・ボス成形、熱処理、精密加工まで、製造工程と設備構成を検討します。等張力ドーム理論（Isotensoid Dome Theory）に基づいてドーム形状を設計し、ヘリカル繊維を安定して配置できるよう、滑りの可能性を検証します。</p><div class="cv-cap-key">深絞り・等張力ドーム理論</div><a class="cv-cap-more" href="#detail-liner">詳細技術を見る →</a></div></article><article class="cv-cap"><figure class="cv-cap-visual"><svg viewBox="0 0 310 140" role="img" aria-label="フィラメントワインディング製造工程の概念図"><defs><clipPath id="wf"><rect x="32" y="30" width="244" height="76" rx="38"/></clipPath></defs><rect x="32" y="30" width="244" height="76" rx="38" fill="#53615f"/><g clip-path="url(#wf)" stroke="#e8eeeb" stroke-width="3" opacity=".65"><path d="M-18 105L80 30M12 106L110 30M42 106L140 30M72 106L170 30M102 106L200 30M132 106L230 30M162 106L260 30M192 106L290 30M222 106L320 30M20 30L118 106M50 30L148 106M80 30L178 106M110 30L208 106M140 30L238 106M170 30L268 106M200 30L298 106"/></g><rect x="37" y="34" width="234" height="68" rx="34" fill="none" stroke="#dc7b48" stroke-width="2"/></svg><figcaption style="text-align:center">工程・技術検討の概念図</figcaption></figure><div class="cv-cap-body"><p class="cv-cap-tag">02 / フィラメントワインディング</p><h3>フィラメントワインディング製造工程</h3><p>フープ（Hoop）とヘリカル（Helical）の積層設計、繊維張力、樹脂含浸、硬化品質を総合的に検討します。フィラメントワインディング設備の設置から工程の安定化、試作品の製作、量産への移行まで、現場に即した技術支援を提供します。</p><div class="cv-cap-key">Hoop・Helical・工程の安定化</div><a class="cv-cap-more" href="#detail-winding">詳細技術を見る →</a></div></article><article class="cv-cap"><figure class="cv-cap-visual"><svg viewBox="0 0 310 140" role="img" aria-label="耐圧・破裂・繰返し加圧試験の概念図"><rect x="33" y="26" width="112" height="82" rx="5" fill="#53615f"/><rect x="43" y="37" width="92" height="58" fill="#eff1ef"/><rect x="59" y="52" width="61" height="28" rx="14" fill="#a8b9bf" stroke="#71848e" stroke-width="2"/><rect x="170" y="29" width="100" height="78" rx="5" fill="#e4e9e7" stroke="#a1b0ab" stroke-width="2"/><path d="M182 93H257M182 93V39M185 82L195 47L207 82L219 47L231 82L243 47L254 82" stroke="#e27d48" fill="none" stroke-width="2.5" stroke-linejoin="round"/></svg><figcaption style="text-align:center">工程・技術検討の概念図</figcaption></figure><div class="cv-cap-body"><p class="cv-cap-tag">03 / 圧力試験</p><h3>耐圧・破裂・繰返し加圧試験</h3><p>製品ごとの国内外の安全基準に基づき、試験計画を策定し、耐圧健全性、破裂特性、繰返し加圧による疲労挙動を評価します。耐圧・破裂・繰返し加圧試験装置の設計、自社での構築・納入実績をもとに、試験設備の構成と検証まで支援します。</p><div class="cv-cap-key">耐圧試験・破裂試験・繰返し加圧試験</div><a class="cv-cap-more" href="#detail-testing">詳細技術を見る →</a></div></article><article class="cv-cap"><figure class="cv-cap-visual"><svg viewBox="0 0 310 140" role="img" aria-label="複合材圧力容器の構造解析概念図"><defs><linearGradient id="stress"><stop stop-color="#24598b"/><stop offset=".30" stop-color="#5a9fbd"/><stop offset=".50" stop-color="#86b7a0"/><stop offset=".73" stop-color="#ead188"/><stop offset="1" stop-color="#e1905c"/></linearGradient><clipPath id="sf"><path d="M30 66Q30 35 68 30H232Q258 33 270 48H285V88H270Q258 103 232 106H68Q30 101 30 66Z"/></clipPath></defs><path d="M30 66Q30 35 68 30H232Q258 33 270 48H285V88H270Q258 103 232 106H68Q30 101 30 66Z" fill="url(#stress)" stroke="#586463" stroke-width="2"/><g clip-path="url(#sf)" stroke="#fff" stroke-width="1" opacity=".54"><path d="M32 44H285M32 55H285M32 66H285M32 77H285M32 88H285M32 99H285M55 25V113M75 25V113M95 25V113M115 25V113M135 25V113M155 25V113M175 25V113M195 25V113M215 25V113M235 25V113M255 25V113M275 25V113"/></g><text x="157" y="126" text-anchor="middle" font-size="11" fill="#68736f" font-family="Yu Gothic, Meiryo, sans-serif">概念図・解析データではありません</text></svg><figcaption style="text-align:center">工程・技術検討の概念図</figcaption></figure><div class="cv-cap-body"><p class="cv-cap-tag">04 / 構造解析</p><h3>複合材圧力容器の構造解析</h3><p>ネッティング理論（Netting Theory）と古典積層板理論（CLT）を用いて炭素繊維の積層厚さと方向別剛性を検討し、Abaqusによる非線形有限要素解析（FEA）で胴部・ドーム・ボス部の応力と変位、自緊処理後の残留応力、疲労挙動を評価します。解析と実試験の相関性を検討します。</p><div class="cv-cap-key">Netting Theory · CLT · Abaqus FEA</div><a class="cv-cap-more" href="#detail-analysis">詳細技術を見る →</a></div></article><article class="cv-cap"><figure class="cv-cap-visual"><svg viewBox="0 0 310 140" role="img" aria-label="国内外の認証・技術検討の概念図"><rect x="84" y="12" width="136" height="109" fill="#f4f5f1" stroke="#83958c" stroke-width="2" rx="5"/><path d="M102 31H202M102 46H187M102 62H198M102 77H178" stroke="#98a7a0" stroke-width="4" stroke-linecap="round"/><circle cx="199" cy="93" r="16" fill="#d87a48"/><path d="m190 93 6 6 12-13" stroke="#fff" fill="none" stroke-width="3"/></svg><figcaption style="text-align:center">工程・技術検討の概念図</figcaption></figure><div class="cv-cap-body"><p class="cv-cap-tag">05 / 規格・認証</p><h3>国内外の認証・技術検討</h3><p>ISO 11119-2、米国DOT規則および特別許可、EN 12245、韓国KGS関連基準など、適用規格に基づく開発・製作・試験の経験を有しています。製品用途と対象市場に応じた設計検討、型式試験、生産検査および認証対応を支援します。</p><div class="cv-cap-key">ISO 11119-2 · DOT · EN 12245 · KGS</div><a class="cv-cap-more" href="#detail-certification">詳細技術を見る →</a></div></article></div>
+<div class="cv-standards-note"><strong>参照規格：</strong> <a href="https://www.iso.org/standard/75816.html">ISO 11119-2</a> · <a href="https://www.phmsa.dot.gov/regulations/title49/interp/16-0196">DOT / PHMSA</a> · <a href="https://knowledge.bsigroup.com/products/bs-en-12245-transportable-gas-cylinders-fully-wrapped-composite-cylinders">EN 12245</a> · <a href="https://www.kgs.or.kr/kgsmain/kgs/afca/view.do">KGS</a><br>適用規格と認証手続きは、製品の容量、用途、対象市場などの条件によって異なります。概念図は実際の設計・試験データではありません。</div>
+</div></section>
+<section class="cv-section"><div class="shell"><p class="eyebrow"><span></span> 技術詳細</p><h2>技術分野別の詳細</h2><section class="cv-detail-block" id="detail-liner"><p class="cv-cap-tag">01 / 主要技術</p><h2>アルミニウムライナー製造工程</h2><p class="cv-detail-lead">金属ライナーの製造では、素材の成形性とドーム・ボス形状が後工程の複合材加工に適合するかを一体的に検討する必要があります。TESFACは素材選定の検討から成形・熱処理・精密加工、工程別検査まで、製造工程全体を検討します。</p><section class="cv-photo-section"><p class="cv-photo-kicker">産業設備</p><h3>大型油圧式深絞り設備</h3><figure class="cv-photo-frame" style="max-width:310px;margin-inline:auto"><img src="images/composite/press_user.jpg" alt="産業用大型油圧式深絞りプレスおよび成形金型" style="width:auto;max-width:100%;height:auto;max-height:270px;margin-inline:auto"><figcaption style="text-align:center">大型油圧式深絞り設備および成形金型。</figcaption></figure></section><div class="cv-detail-points"><article class="cv-detail-point"><h3>成形・設備構築</h3><p>素材選定、深絞り・しごき加工、ドーム・ボス成形に必要な生産設備の構成と工程品質の検討。</p></article><article class="cv-detail-point"><h3>ドーム形状設計</h3><p>等張力ドーム理論（Isotensoid Dome Theory）に基づく形状とヘリカル繊維経路の適合性、および滑りの可能性の検討。</p></article><article class="cv-detail-point"><h3>熱処理・品質管理</h3><p>熱処理履歴、接続部の精密加工、寸法・表面状態、機械的特性、生産履歴管理の検討。</p></article></div><p class="cv-detail-result">試作品製作および量産工程で再現性のある製造品質を確保できるよう、設計と工程管理を一体化します。</p><a class="cv-cap-more" href="#consulting">↑ 専門分野一覧</a></section><section class="cv-detail-block" id="detail-winding"><p class="cv-cap-tag">02 / 主要技術</p><h2>フィラメントワインディング製造工程</h2><p class="cv-detail-lead">複合材の積層は、単に繊維を巻き付ける作業ではなく、容器形状と荷重特性に適した構造を製造するための重要な工程です。フィラメントワインディング設備、工程の安定化、量産品質を一体的に検討します。</p><section class="cv-photo-section"><p class="cv-photo-kicker">フィラメントワインディングの実例</p><h3>実際の複合材圧力容器のフィラメントワインディング工程</h3><figure class="cv-photo-frame" style="max-width:450px;margin-inline:auto"><img src="images/composite/winding_user.jpg" alt="フィラメントワインディング設備に取り付けられた炭素繊維複合材圧力容器" style="width:100%;max-width:100%;height:auto;max-height:none;margin-inline:auto"><figcaption style="text-align:center">炭素繊維複合材圧力容器のフィラメントワインディング工程。</figcaption></figure></section><div class="cv-detail-points"><article class="cv-detail-point"><h3>積層設計</h3><p>フープ（Hoop）とヘリカル（Helical）積層の役割、繊維配置、形状の連続性を検討。</p></article><article class="cv-detail-point"><h3>工程品質</h3><p>繊維張力、樹脂含浸および硬化品質、外観品質、工程履歴の一貫性を検討。</p></article><article class="cv-detail-point"><h3>設備導入・量産移行</h3><p>フィラメントワインディング設備の設置・製作、試作品の検証、生産工程の安定化に関する技術支援。</p></article></div><p class="cv-detail-result">実際の製造可能性と構造解析の仮定の整合性を確認し、工程ごとの品質管理が連携する仕組みづくりを重視します。</p><a class="cv-cap-more" href="#consulting">↑ 専門分野一覧</a></section><section class="cv-detail-block" id="detail-testing"><p class="cv-cap-tag">03 / 主要技術</p><h2>耐圧・破裂・繰返し加圧試験</h2><p class="cv-detail-lead">開発段階において性能試験は、容器の構造健全性と信頼性を確認する重要な検証手段です。TESFACは国内外の高圧容器基準に基づく製作・試験経験と、試験装置の自社構築・納入経験を有しています。</p><section class="cv-photo-section"><p class="cv-photo-kicker">TESFAC 圧力試験システム</p><h3>TESFACの圧力試験・加圧設備</h3><figure class="cv-photo-frame" style="max-width:450px;margin-inline:auto"><img src="images/composite/tesfac_test_equipment.jpg" alt="TESFACが製作した圧力試験・加圧装置の実機写真" style="width:auto;max-width:100%;height:auto;max-height:280px;margin-inline:auto"><figcaption style="text-align:center">TESFACの既存ウェブサイトで紹介している実機写真。圧力の制御、測定・記録を行う試験システムの構成例。</figcaption></figure></section><div class="cv-detail-points"><article class="cv-detail-point"><h3>耐圧試験</h3><p>製品の耐圧性能や試験前後の状態など、適用基準に基づく評価項目の検討。</p></article><article class="cv-detail-point"><h3>破裂試験・繰返し加圧試験</h3><p>破裂特性、破損位置、繰返し加圧による疲労・漏えい挙動を評価する試験計画と結果の検討。</p></article><article class="cv-detail-point"><h3>試験設備構築</h3><p>耐圧・破裂・繰返し加圧試験装置の設計、製作・構築・納入経験をもとに、試験対象と要求事項に適した設備構成を検討。</p></article></div><p class="cv-detail-result">試験結果を設計や製造工程の改善につなげ、製品ごとの要求基準に応じた試験項目と検証体制を整えます。</p><a class="cv-cap-more" href="#consulting">↑ 専門分野一覧</a></section><section class="cv-detail-block" id="detail-analysis"><p class="cv-cap-tag">04 / 主要技術</p><h2>複合材圧力容器の構造解析</h2><p class="cv-detail-lead">初期積層設計から非線形構造解析、試験との相関性分析まで段階的に検討します。初期理論計算と実際のモデル化、製造条件および試験結果を相互に比較することが重要です。</p><section class="cv-photo-section"><p class="cv-photo-kicker">ABAQUS フルモデル・解析結果</p><h3>複合材圧力容器のフルモデル断面と繊維方向応力分布</h3><div class="cv-analysis-grid"><figure class="cv-photo-frame" style="max-width:340px;margin-inline:auto"><img src="images/composite/analysis_localized_ja.png" alt="胴部中央からボスまでの部位別S11応力グラフとフルモデル断面" style="width:244px;max-width:100%;height:auto;max-height:317px;margin-inline:auto"><figcaption style="text-align:center"><strong>部位別応力とフルモデル断面</strong> — Abaqus解析事例。</figcaption></figure></div></section><div class="cv-detail-points"><article class="cv-detail-point"><h3>理論に基づく初期設計</h3><p>ネッティング理論（Netting Theory）と古典積層板理論（CLT）による炭素繊維の積層厚さおよび方向別剛性の検討。</p></article><article class="cv-detail-point"><h3>Abaqus非線形解析</h3><p>有限要素解析（FEA）による胴部・ドーム・ボス部の応力と変位、ライナーの塑性挙動、自緊処理後の残留応力の検討。</p></article><article class="cv-detail-point"><h3>試験結果との相関性</h3><p>予測破損挙動、繰返し加圧に伴う疲労評価、実測試験結果と解析モデルとの差異を検討。</p></article></div><p class="cv-detail-result">解析は設計上の判断を支援する手段であり、最終性能は適用基準に基づく試験と検証を通じて確認します。</p><a class="cv-cap-more" href="#consulting">↑ 専門分野一覧</a></section><section class="cv-detail-block" id="detail-certification"><p class="cv-cap-tag">05 / 主要技術</p><h2>国内外の認証・技術検討</h2><p class="cv-detail-lead">複合材圧力容器の適用規格および認証手続きは、用途・市場・製品仕様によって異なります。TESFACは関連基準に基づき、製造工程、設計検討、型式試験、生産検査への対応方法を検討します。</p><section class="cv-photo-section"><p class="cv-photo-kicker">法令・規格</p><h3>国内外の複合材圧力容器に関する技術基準</h3><figure class="cv-photo-frame"><div class="cv-reference-grid"><a class="cv-reference-card" href="https://www.iso.org/standard/75816.html" target="_blank" rel="noopener noreferrer"><strong>ISO 11119-2</strong><p>荷重分担型金属ライナーを備えた複合材容器の国際規格</p><small>公式資料</small></a><a class="cv-reference-card" href="https://www.govinfo.gov/app/details/CFR-2025-title49-vol3" target="_blank" rel="noopener noreferrer"><strong>DOT / 49 CFR</strong><p>米国の輸送用高圧容器に関する規則</p><small>公式資料</small></a><a class="cv-reference-card" href="https://knowledge.bsigroup.com/products/bs-en-12245-transportable-gas-cylinders-fully-wrapped-composite-cylinders" target="_blank" rel="noopener noreferrer"><strong>EN 12245</strong><p>移動式全面複合材容器の欧州規格</p><small>公式資料</small></a><a class="cv-reference-card" href="https://www.kgs.or.kr/kgsmain/kgs/acde/view.do" target="_blank" rel="noopener noreferrer"><strong>KGS AC411</strong><p>韓国のアルミニウム合金ライナー複合材容器の技術・検査基準</p><small>公式資料</small></a></div><figcaption style="text-align:center;margin-top:16px">関連規格・法令の公式資料へのリンクです。TESFAC名義の認証書ではありません。実際の適用時は最新改訂版と製品別要求事項を確認します。</figcaption></figure><div class="cv-standard-sources"><a href="https://www.iso.org/standard/75816.html" target="_blank" rel="noopener">ISO 公式情報</a><a href="https://www.govinfo.gov/app/details/CFR-2025-title49-vol3" target="_blank" rel="noopener">DOT / 49 CFR</a><a href="https://knowledge.bsigroup.com/products/bs-en-12245-transportable-gas-cylinders-fully-wrapped-composite-cylinders" target="_blank" rel="noopener">EN 公式情報</a><a href="https://www.kgs.or.kr/kgsmain/kgs/acde/view.do" target="_blank" rel="noopener">KGS Code</a></div></section><div class="cv-detail-points"><article class="cv-detail-point"><h3>ISO 11119-2 / EN 12245</h3><p>荷重分担型金属ライナーを有する複合材圧力容器の国際規格および欧州の全面複合材巻付け式容器規格に関する要求事項の検討。</p></article><article class="cv-detail-point"><h3>DOT / PHMSA</h3><p>米国市場向け輸送用高圧容器の規則、および必要に応じて特別許可の要求事項を検討。</p></article><article class="cv-detail-point"><h3>KGS</h3><p>韓国での使用条件に応じたKGS基準、技術検討、設計・生産段階の検査要求事項の検討。</p></article></div><p class="cv-detail-result">製品ごとに適用規格の範囲と最新の要求事項を確認し、関連する製造・試験・検査資料の体系的な準備を支援します。</p><a class="cv-cap-more" href="#consulting">↑ 専門分野一覧</a></section></div></section><section class="shell cv-cta"><div><h2>複合材圧力容器の開発・製造技術コンサルティング</h2><p>新規開発から製造設備構築、量産安定化、構造解析、認証対応まで、製品別の要求事項についてご相談いただけます。</p></div><a class="button button-contact" href="inquiry-ja.html">技術相談のお問い合わせ →</a></section>
+</main><footer class="footer"><div class="shell footer-inner"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span><p>TESFAC・技術資料｜実際の製品の製作・認証・使用のための承認図面や製造仕様書ではありません。</p></div></footer>
+</body></html>

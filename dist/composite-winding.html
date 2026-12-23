@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><title>TESFAC | 필라멘트와인딩 제조공정</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Geist:wght@500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f7f6f2;
+  --surface: #fff;
+  --ink: #191b1a;
+  --muted: #555953;
+  --line: #dddcd5;
+  --accent: #f9864c;
+  --accent-dark: #a84017;
+  --dark: #222623;
+  --type: "Kantumruy Pro", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--type);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.58;
+  overflow-wrap: break-word;
+}
+* { box-sizing: border-box; }
+body { margin: 0; text-align: left; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+figure, p, h1, h2, h3 { margin: 0; }
+h1, h2, h3 { line-height: 1.14; word-break: keep-all; }
+a:focus-visible { outline: 3px solid #b24c22; outline-offset: 4px; }
+svg { display: block; flex-shrink: 0; width: 20px; height: 20px; }
+.shell { width: min(100% - 104px, 1300px); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -7rem; padding: .6rem 1rem; background: white; z-index: 5; }
+.skip:focus { top: .5rem; }
+.topbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.topbar-inner { min-height: 90px; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
+.brand { width: max-content; }
+.wordmark { display: inline-flex; align-items: center; gap: 15px; font: 800 51px/.9 "Geist", sans-serif; letter-spacing: -.095em; }
+.brand-symbol { width: 46.5px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 4.5px; transform: skew(-20deg); }
+.brand-symbol i { width: 7.5px; background: #ed783e; display: block; height: 34.5px; }
+.brand-symbol i:nth-child(2) { height: 25.5px; }
+.brand-symbol i:nth-child(3) { height: 16.5px; }
+.topbar-inner > nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 clamp(12px, 2vw, 30px); font-size: .94rem; font-weight: 700; white-space: nowrap; }
+.topbar-inner > nav a { padding: .5rem 0; }
+.topbar-inner > nav a:hover, .topbar-inner > nav [aria-current] { color: var(--accent-dark); }
+.button { display: inline-flex; gap: 11px; align-items: center; justify-content: center; min-height: 49px; padding: 0 17px; font-size: .92rem; font-weight: 700; white-space: nowrap; }
+.button-contact { border: 1px solid var(--ink); justify-self: end; }
+.button-contact:hover { background: var(--ink); color: white; }
+.button-primary { background: var(--accent); border: 1px solid transparent; color: var(--ink); }
+.button-primary:hover { background: #ffa476; }
+.button-primary svg { margin-left: 13px; }
+.hero { min-height: 555px; display: grid; grid-template-columns: 42% 58%; padding-block: 44px 51px; }
+.hero-copy { padding: 53px 30px 43px 0; align-self: center; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font: 700 .98rem/1.25 var(--label); letter-spacing: .16em; }
+.eyebrow > span, .hero-visual figcaption span { display: inline-block; width: 8px; height: 8px; flex: 0 0 8px; background: #ed783e; }
+.hero h1, .guide-hero h1 { letter-spacing: -.09em; margin: 21px 0 23px; font-weight: 800; }
+.hero h1 { font-size: clamp(1.38rem, 2.47vw, 2.49rem); }
+h1 > span { color: #e97239; }
+.hero-description { max-width: 32ch; color: var(--muted); font-size: 1.05rem; line-height: 1.75; word-break: keep-all; margin-bottom: 29px; }
+.hero-visual { min-width: 0; min-height: 100%; position: relative; isolation: isolate; background: #c8c7bb; }
+.hero-visual img { width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: 47% 53%; }
+.hero-visual figcaption { position: absolute; z-index: 1; bottom: 18px; right: 18px; padding: 9px 13px; background: #1f2220; color: #fff; font-size: .78rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.hero-visual figcaption span { width: 6px; height: 6px; flex-basis: 6px; }
+.catalog { background: var(--dark); color: #fff; padding: 48px 0 63px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 27px; }
+.section-heading h2, .contact h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); letter-spacing: -.067em; margin-top: 10px; }
+.catalog .eyebrow { color: #ffac82; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid currentColor; font-weight: 700; font-size: .89rem; white-space: nowrap; }
+.text-link svg { width: 17px; height: 17px; }
+.catalog .text-link:hover { color: #ffad84; }
+.catalog-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.card { background: #303430; min-width: 0; }
+.card a { display: flex; flex-direction: column; height: 100%; }
+.card a:hover { background: #3d433d; }
+.card-photo { overflow: hidden; aspect-ratio: 1.53; background: #595c55; }
+.card-photo img { height: 100%; object-fit: cover; transition: transform .25s ease; }
+.card a:hover img { transform: scale(1.05); }
+.card-body { padding: 16px 15px 13px; display: flex; flex-direction: column; flex: 1; }
+.card-kicker { color: #ffac82; font: 600 .83rem/1.2 var(--label); letter-spacing: .085em; }
+.card h3 { font-size: clamp(1rem, 1.55vw, 1.45rem); letter-spacing: -.045em; margin: 8px 0; }
+.card-description { font-size: .82rem; color: #e0e0d7; margin-bottom: 16px; word-break: keep-all; }
+.card-action { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #61665d; margin-top: auto; font-size: .78rem; font-weight: 700; }
+.card-action svg { width: 16px; height: 16px; }
+.contact { padding: 61px 0; border-bottom: 1px solid var(--line); }
+.contact-inner { display: flex; gap: 22px; justify-content: space-between; align-items: center; }
+.contact-inner h2 + p { margin-top: 12px; color: var(--muted); }
+.contact-actions { display: grid; justify-items: end; gap: 10px; }
+.contact-actions address { color: var(--muted); font-size: .83rem; font-style: normal; }
+.footer { padding: 24px 0; }
+.footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; }
+.footer .wordmark { font-size: 40.5px; }
+.footer .brand-symbol { scale: .85; }
+.footer p { color: var(--muted); font-size: .85rem; }
+.footer p span { margin: 0 .28em; }
+
+.guide-hero { padding: 29px 0 44px; border-bottom: 1px solid var(--line); }
+.back-link { border-bottom: 0; color: var(--muted); margin-bottom: 26px; }
+.back-link svg { transform: rotate(180deg); }
+.guide-hero h1 { margin: 8px 0 12px; font-size: clamp(2.8rem, 5.6vw, 5rem); }
+.guide-hero h1 + p { color: var(--muted); }
+.guide-layout { display: grid; grid-template-columns: minmax(150px, 225px) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); padding-block: 38px 66px; }
+.guide-index nav { position: sticky; top: 24px; border-top: 2px solid var(--ink); }
+.guide-index p { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 12px 0 6px; }
+.guide-index a { min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); font-size: .91rem; font-weight: 700; }
+.guide-index svg, .guide-note svg { width: 15px; height: 15px; }
+.guide-index a:hover, .guide-note a:hover { color: var(--accent-dark); }
+.guide-note { background: #eeece4; border-left: 3px solid #d85f2b; padding: 16px 19px; margin-bottom: 30px; font-size: .9rem; }
+.guide-note p { margin: 3px 0 7px; }
+.guide-note ul { margin: 4px 0 0; padding-left: 20px; }
+.guide-note li + li { margin-top: 4px; }
+.guide-note a { display: inline-flex; gap: 4px; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.guide-section { padding: 34px 0 36px; border-top: 1px solid var(--line); scroll-margin-top: 18px; }
+.guide-section:last-child { padding-bottom: 0; }
+.guide-section:target { border-top-color: #d85f2b; }
+.guide-section h2 { margin: 9px 0 22px; font-size: clamp(1.9rem, 3.9vw, 3rem); letter-spacing: -.07em; }
+.guide-section h3 { font-size: 1.04rem; margin-bottom: 7px; }
+.guide-section p:not(.eyebrow) { color: var(--muted); word-break: keep-all; }
+.guide-overview { display: grid; grid-template-columns: 1fr 36%; gap: 25px; margin-bottom: 25px; }
+.guide-overview img { aspect-ratio: 1.6; object-fit: cover; }
+.guide-overview figcaption { font-size: .77rem; color: var(--muted); margin-top: 4px; }
+.guide-section dl { margin: 0 0 24px; }
+.guide-section dl div { display: grid; grid-template-columns: minmax(90px, 22%) 1fr; gap: 12px; border-bottom: 1px solid var(--line); padding: 9px 0; }
+.guide-section dt { font-size: .89rem; font-weight: 700; }
+.guide-section dd { margin: 0; color: var(--muted); font-size: .9rem; word-break: keep-all; }
+.guide-layout + .contact { border-top: 1px solid var(--line); }
+
+@media (max-width: 1050px) {
+  .shell { width: calc(100% - 64px); }
+  .hero { min-height: 488px; }
+  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card h3 { font-size: 1.24rem; }
+}
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 36px); }
+  .topbar-inner { min-height: 0; grid-template-columns: 1fr auto; gap: 8px 14px; padding-block: 13px 3px; }
+  .topbar-inner > nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; border-top: 1px solid var(--line); gap: 24px; }
+  .topbar-inner > nav a { padding: 10px 0; }
+  .topbar .button-contact { min-height: 40px; padding-inline: 9px; gap: 5px; }
+  .topbar .wordmark { font-size: 46.5px; }
+  .hero { display: flex; flex-direction: column; padding-block: 27px 32px; min-height: auto; gap: 24px; }
+  .hero-copy { padding: 8px 0 0; align-self: start; }
+  .hero h1 { font-size: clamp(1.33rem, 5.33vw, 1.93rem); margin: 13px 0 15px; }
+  .hero-description { margin-bottom: 20px; font-size: .97rem; }
+  .hero-visual { min-height: 0; aspect-ratio: 1.45; }
+  .hero-visual figcaption { bottom: 10px; right: 10px; }
+  .catalog, .contact { padding-block: 34px; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card-body { padding: 12px 10px; }
+  .card h3 { font-size: 1.07rem; }
+  .card-kicker { font-size: .73rem; }
+  .card-description { font-size: .8rem; }
+  .contact-inner { flex-direction: column; align-items: flex-start; }
+  .contact-actions { justify-items: start; }
+  .contact-actions .button { justify-self: start; }
+  .footer-inner { gap: 12px; }
+    .guide-hero { padding: 19px 0 26px; }
+  .back-link { margin-bottom: 17px; }
+  .guide-layout { grid-template-columns: 1fr; gap: 22px; padding-block: 24px 38px; }
+  .guide-index nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 15px; }
+  .guide-index p { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+  .guide-overview { grid-template-columns: 1fr; gap: 12px; }
+  .guide-overview img { aspect-ratio: 1.9; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; } }
+
+.product-intro { padding-block: clamp(32px, 5vw, 64px); border-top: 1px solid var(--line); }
+.product-intro-inner { display: grid; align-items: start; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 24px; }
+.product-intro .section-heading { margin-bottom: 0; }
+.product-intro-copy { display: grid; gap: 12px; color: var(--muted); word-break: keep-all; }
+.product-intro-copy a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.guide-section p + h3 { margin-top: 20px; }
+@media (max-width: 700px) {
+  .product-intro-inner { grid-template-columns: 1fr; gap: 12px; }
+  .topbar-inner > nav { flex-wrap: wrap; column-gap: 16px; row-gap: 0; }
+}
+
+#structural .guide-overview { grid-template-columns: 1fr; gap: 14px; }
+.analysis-figure { margin: 0; }
+.analysis-figure img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.analysis-figure figcaption { color: var(--muted); font-size: .77rem; margin-top: 4px; }
+.calculation-figure { margin-bottom: 24px; }
+.card a[href$="#structural"] img { object-fit: contain; background: #fafafa; }
+
+.equipment-copy { display: grid; gap: 12px; }
+.equipment-copy a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.equipment-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.equipment-photos img { aspect-ratio: 4 / 3; object-fit: contain; background: #efeee8; }
+.equipment-photos figcaption { margin-top: 6px; color: var(--muted); font-size: .86rem; }
+@media (max-width: 520px) {
+  .equipment-photos { grid-template-columns: 1fr; }
+}
+
+.test-service { background: #f7b692; padding-block: 28px; }
+.test-service-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.test-service h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); margin-bottom: 8px; letter-spacing: -.05em; }
+.test-service p { word-break: keep-all; }
+
+.topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.language-switch { display: flex; border: 1px solid var(--line); }
+.language-switch a { padding: 8px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.language-switch a[aria-current] { background: var(--ink); color: white; }
+.company-intro {
+  background: #daeffa url("images/company-circuit-board.jpg") right center / auto 100% no-repeat;
+  background-image: linear-gradient(90deg, #e3f4fc 0%, #e3f4fc 47%, #d5edfae8 61%, #cceafa30 100%), url("images/company-circuit-board.jpg");
+  background-size: cover, auto 100%;
+  padding-block: clamp(32px, 6vw, 82px);
+}
+.company-copy { max-width: 62ch; display: grid; gap: 14px; word-break: keep-all; }
+.company-copy h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); letter-spacing: -.067em; margin-bottom: 5px; }
+.footer-brand { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.footer-brand-name { font-weight: 700; font-size: .82rem; }
+.footer-details { font-style: normal; }
+.footer-details p + p { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.footer-details p span { margin: 0; }
+@media (max-width: 1030px) {
+  .topbar-inner { grid-template-columns: 1fr auto; padding-block: 12px 3px; gap: 8px 14px; }
+  .topbar-inner > nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .company-intro { background-image: linear-gradient(#e3f4fcfa, #e3f4fce6), url("images/company-circuit-board.jpg"); }
+}
+@media (max-width: 430px) {
+  .topbar-actions { gap: 6px; }
+  .topbar-actions .button svg { display: none; }
+  .topbar .wordmark { font-size: clamp(31px, 10vw, 46.5px); gap: 6px; }
+  .topbar .brand-symbol { width: 36px; }
+  .language-switch a { padding-inline: 5px; }
+}
+
+main p:not(.eyebrow, .card-kicker, .card-description), .guide-section dd {
+  text-align: justify;
+  text-align-last: start;
+}
+
+.detail-list { margin: 0; padding-inline-start: 1.25em; text-align: start; }
+.detail-list li + li { margin-top: .32em; }
+.detail-list.testing-summary { margin-bottom: 20px; }
+.guide-section .detail-list, .guide-hero .detail-list, .contact .detail-list { color: var(--muted); }
+.detail-list a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.contact h2 + .detail-list { margin-top: 12px; }
+
+.inquiry-page { padding-block: clamp(30px, 6vw, 72px); }
+.inquiry-page h1 { margin: 0 0 24px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
+.inquiry-form { max-width: 780px; }
+.inquiry-fields { border-top: 2px solid var(--ink); }
+.inquiry-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 28%) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inquiry-row label { font-weight: 700; padding-block: 9px; }
+.inquiry-row input, .inquiry-row textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #858781;
+  border-radius: 2px;
+}
+.inquiry-row [readonly] { background: #eae9e2; }
+.inquiry-row textarea { resize: vertical; }
+.inquiry-row small { grid-column: 2; margin-top: 4px; color: var(--muted); }
+.inquiry-form :is(input, textarea, button):focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.inquiry-form .inquiry-privacy { margin-block: 16px; text-align: start; font-size: .9rem; color: var(--muted); }
+.inquiry-privacy a { text-decoration: underline; }
+.inquiry-form button { cursor: pointer; }
+@media (max-width: 540px) {
+  .inquiry-row { grid-template-columns: 1fr; gap: 4px; }
+  .inquiry-row label { padding-block: 0; }
+  .inquiry-row small { grid-column: 1; }
+}
+
+.language-switch { flex-wrap: wrap; }
+.language-switch a { text-align: center; }
+html:lang(ja) { line-break: strict; }
+@media (max-width: 700px) {
+  .topbar-actions { flex-wrap: wrap; }
+  .language-switch { justify-content: flex-end; }
+}
+@media (max-width: 430px) {
+  .topbar-actions { flex-direction: column-reverse; align-items: flex-end; }
+}
+ 
+.draft-banner{font-size:.78rem;background:#e9e6de;text-align:center;padding:7px 16px;color:#5e5d55;}
+.cv-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:46px;padding-block:55px 58px;align-items:center}.cv-hero h1{font-size:clamp(2rem,4.3vw,3.42rem);letter-spacing:-.065em;line-height:1.16;margin:16px 0 20px}.cv-hero p:not(.eyebrow){font-size:1.05rem;color:var(--muted);line-height:1.82;word-break:keep-all;max-width:58ch}.cv-hero .button{margin-top:24px}.tech-figure{background:#fff;border:1px solid var(--line);padding:18px 20px}.tech-figure svg{width:100%;height:auto}.tech-figure figcaption{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}.cv-section{padding:48px 0 55px;border-top:1px solid var(--line)}.cv-section h2{font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.055em;margin:8px 0 12px}.cv-section .lede{color:var(--muted);max-width:76ch;margin-bottom:24px;word-break:keep-all}.cv-process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cv-step{background:#fff;border:1px solid var(--line);padding:17px 16px 19px;min-width:0}.cv-step svg{width:100%;height:auto;max-height:90px;margin:7px 0 13px}.cv-step .step-no{font:700 1.3rem var(--label);letter-spacing:.06em;color:var(--accent-dark)}.cv-step h3{font-size:1.03rem;margin:8px 0}.cv-step p{font-size:.85rem;color:var(--muted);word-break:keep-all}.cv-dark{padding:45px 0 50px;background:var(--dark);color:#fff}.cv-dark h2{font-size:clamp(1.65rem,3vw,2.3rem);margin:10px 0 18px;letter-spacing:-.045em}.cv-dark .eyebrow{color:#ffac82}.cv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cv-card{padding:21px;border:1px solid #53594f;background:#303430}.cv-card h3{font-size:1.1rem;margin:7px 0 10px}.cv-card p{color:#dddcd5;font-size:.92rem;word-break:keep-all}.cv-card .tag{color:#ffac82;font:700 .86rem var(--label);letter-spacing:.08em}.cv-note{font-size:.81rem;margin-top:15px;color:var(--muted)}.cv-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:40px}.cv-cta h2{font-size:clamp(1.3rem,2.8vw,2.05rem);margin-bottom:12px;letter-spacing:-.05em}.cv-cta p{color:var(--muted);word-break:keep-all}.cv-nav-current{color:var(--accent-dark);border-bottom:2px solid var(--accent)}.series{font-size:.78rem;color:var(--accent-dark);font-weight:700;letter-spacing:.06em;margin-bottom:6px}.cv-figure-title{font-weight:700;font-size:.9rem;margin-bottom:4px}.cv-caption{color:var(--muted);font-size:.8rem;margin-top:10px;}
+@media(max-width:900px){.cv-hero{grid-template-columns:1fr;gap:24px;padding-block:34px}.cv-process{grid-template-columns:repeat(3,1fr)}.cv-grid{grid-template-columns:1fr}.cv-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.cv-process{grid-template-columns:1fr 1fr}.cv-step{padding:12px}.cv-step p{font-size:.8rem}.tech-figure{padding:9px}.cv-hero h1{font-size:2.1rem}.cv-step:last-child{grid-column:1/-1}.cv-section{padding:36px 0}}.cv-metrics{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 5px}.cv-metric{min-width:150px;background:#fff;border:1px solid var(--line);padding:12px 15px}.cv-metric strong{display:block;color:var(--accent-dark);font:700 1.9rem/.95 var(--label);letter-spacing:.01em}.cv-metric span{font-size:.78rem;font-weight:700;color:var(--muted);display:block;margin-top:6px}.cv-cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cv-cap{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:35% 65%;align-items:stretch;min-width:0}.cv-cap:last-child{grid-column:1/-1;grid-template-columns:22% 78%}.cv-cap-visual{background:#edf0ec;display:flex;flex-direction:column;justify-content:center;padding:12px}.cv-cap-visual svg{width:100%;height:auto;max-height:155px}.cv-cap-visual figcaption{text-align:center;color:#68736f;font-size:.65rem;margin-top:4px}.cv-cap-body{padding:21px}.cv-cap-body h3{font-size:1.25rem;letter-spacing:-.04em;margin:8px 0 12px}.cv-cap-body p:not(.cv-cap-tag){font-size:.91rem;line-height:1.72;color:var(--muted);word-break:keep-all}.cv-cap-tag{font:700 .8rem var(--label);letter-spacing:.08em;color:var(--accent-dark)}.cv-cap-key{margin-top:15px;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--accent-dark);word-break:keep-all}.cv-standards-note{font-size:.75rem;color:var(--muted);margin-top:16px;line-height:1.65}.cv-standards-note a{text-decoration:underline;text-underline-offset:3px}.cv-hero{padding-block:45px 48px}.cv-hero h1{font-size:clamp(2.1rem,4.3vw,3.42rem)}@media(max-width:1050px){.cv-cap{grid-template-columns:1fr}.cv-cap:last-child{grid-template-columns:1fr}.cv-cap-visual svg{max-height:105px}.cv-cap-visual{padding:9px}}@media(max-width:640px){.cv-cap-grid{grid-template-columns:1fr}.cv-cap:last-child{grid-column:auto}.cv-metric{min-width:125px}.cv-cap-body{padding:17px}}.cv-cap-more{display:inline-block;color:var(--accent-dark);font-size:.82rem;font-weight:700;margin-top:12px;border-bottom:1px solid currentColor;padding-bottom:2px}.cv-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.cv-subnav a{padding:7px 11px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:700;white-space:normal}.cv-subnav a[aria-current]{background:var(--dark);border-color:var(--dark);color:white}.cv-detail{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;padding-block:30px}.cv-detail h1{font-size:clamp(2rem,4vw,3.05rem);margin:14px 0;letter-spacing:-.055em}.cv-detail p{color:var(--muted);line-height:1.8;word-break:keep-all}.cv-detail h2{font-size:1.35rem;margin:9px 0}.cv-detail-panel{padding:24px;background:#fff;border:1px solid var(--line);margin-bottom:20px}.cv-detail-panel h2{font-size:1.35rem;margin-bottom:12px}.cv-detail-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cv-detail-point{border-left:3px solid var(--accent);padding:12px 16px;background:#fff}.cv-detail-point h3{font-size:1rem;margin-bottom:8px}.cv-detail-point p{color:var(--muted);font-size:.9rem;word-break:keep-all}.cv-detail-result{margin-top:22px;color:var(--muted);font-weight:600;word-break:keep-all}.cv-detail-block{padding-block:35px;border-top:1px solid var(--line)}.cv-detail-block h2{font-size:1.55rem;margin:8px 0 14px}.cv-detail-block .cv-detail-lead{margin-bottom:18px;color:var(--muted);word-break:keep-all}.cv-pagination{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:20px;border-top:1px solid var(--line)}@media(max-width:720px){.cv-detail{grid-template-columns:1fr;gap:14px}.cv-detail-points{grid-template-columns:1fr}.cv-detail-panel{padding:16px}.cv-pagination{flex-direction:column}}.cv-photo-section{padding:25px 0 30px}.cv-photo-section h3{font-size:1.2rem;margin-bottom:12px;letter-spacing:-.035em}.cv-photo-frame{background:#fff;border:1px solid var(--line);padding:12px;max-width:900px;margin:0 auto 14px}.cv-photo-frame img{width:100%;max-height:560px;object-fit:contain;display:block}.cv-photo-frame figcaption{font-size:.83rem;color:var(--muted);line-height:1.6;margin:10px 3px 2px;word-break:keep-all}.cv-photo-frame figcaption a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:2px}.cv-photo-kicker{font:700 .85rem var(--label);letter-spacing:.12em;color:var(--accent-dark);margin-bottom:6px}.cv-photo-section .cv-photo-note{font-size:.79rem;color:var(--muted);margin-top:10px;word-break:keep-all}.cv-analysis-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:920px;margin:auto}.cv-analysis-grid .cv-photo-frame{margin:0;width:100%}.cv-analysis-grid .cv-photo-frame img{max-height:460px}.cv-standard-sources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;font-size:.77rem}.cv-standard-sources a{border:1px solid var(--line);padding:9px;background:#fff;color:var(--accent-dark);text-align:center}.cv-standard-sources a:hover{text-decoration:underline}@media(max-width:650px){.cv-standard-sources{grid-template-columns:repeat(2,1fr)}.cv-photo-frame{padding:8px}.cv-photo-section{padding:18px 0}}</style><meta name="description" content="테스팩의 20여 년 복합재 압력용기 설계·제조 경험. 알루미늄 라이너, 필라멘트와인딩, 압력시험, Abaqus 구조해석 및 인증 기술 지원."><link rel="canonical" href="https://tesfac.sugarysloth515.chatgpt.site/composite-winding.html"><link rel="alternate" hreflang="ko" href="https://tesfac.sugarysloth515.chatgpt.site/composite-winding.html"><link rel="alternate" hreflang="en" href="https://tesfac.sugarysloth515.chatgpt.site/composite-winding-en.html"><link rel="alternate" hreflang="pl" href="https://tesfac.sugarysloth515.chatgpt.site/composite-winding-pl.html"><link rel="alternate" hreflang="ja" href="https://tesfac.sugarysloth515.chatgpt.site/composite-winding-ja.html"><link rel="alternate" hreflang="x-default" href="https://tesfac.sugarysloth515.chatgpt.site/composite-winding.html">
+</head>
+<body>
+<header class="topbar"><div class="shell topbar-inner">
+  <a class="brand" href="index.html" aria-label="테스팩 홈"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="index.html#company">회사소개</a>
+    <a href="index.html#products">제품소개</a>
+    <a href="index.html#equipment">설계라인업</a>
+    <a href="guide.html">전체설비</a>
+    <a class="cv-nav-current" aria-current="page" href="composite.html">복합재 용기</a>
+    <a href="inquiry.html">고객상담</a>
+  </nav>
+  <div class="topbar-actions">
+    <a class="button button-contact" href="inquiry.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>메일 문의</span></a>
+    <nav class="language-switch" aria-label="언어 선택"><a href="composite-winding.html" lang="ko" hreflang="ko" aria-label="한국어" aria-current="page">KO</a><a href="composite-winding-en.html" lang="en" hreflang="en" aria-label="영어">EN</a><a href="composite-winding-pl.html" lang="pl" hreflang="pl" aria-label="폴란드어">PL</a><a href="composite-winding-ja.html" lang="ja" hreflang="ja" aria-label="일본어">日本語</a></nav>
+  </div>
+</div></header>
+<main id="main" class="shell"><div style="padding-block:20px"><p class="eyebrow"><span></span> TESFAC / COMPOSITE PRESSURE VESSELS</p><nav class="cv-subnav" aria-label="복합재 용기 기술 분야"><a href="composite.html">전체 기술소개</a><a href="composite-liner.html">알루미늄 라이너 제조공정</a><a href="composite-winding.html" aria-current="page">필라멘트와인딩 제조공정</a><a href="composite-testing.html">내압·파열·압력반복시험</a><a href="composite-analysis.html">복합재 용기 구조해석</a><a href="composite-certification.html">국내외 인증 및 기술 검토</a></nav></div><section class="cv-detail"><div><p class="cv-cap-tag">TECHNICAL OVERVIEW / 02</p><h1>필라멘트와인딩 제조공정<span>.</span></h1><p>복합재 적층은 단순히 섬유를 감는 작업이 아니라 용기의 형상과 하중 특성에 부합하는 구조를 제조하는 핵심 공정입니다. 필라멘트와인딩 설비, 공정 안정화 및 양산 품질을 함께 검토합니다.</p></div><figure class="cv-cap-visual"><svg viewBox="0 0 310 140" role="img" aria-label="필라멘트와인딩 제조공정 개념 그림"><defs><clipPath id="wf"><rect x="32" y="30" width="244" height="76" rx="38"/></clipPath></defs><rect x="32" y="30" width="244" height="76" rx="38" fill="#53615f"/><g clip-path="url(#wf)" stroke="#e8eeeb" stroke-width="3" opacity=".65"><path d="M-18 105L80 30M12 106L110 30M42 106L140 30M72 106L170 30M102 106L200 30M132 106L230 30M162 106L260 30M192 106L290 30M222 106L320 30M20 30L118 106M50 30L148 106M80 30L178 106M110 30L208 106M140 30L238 106M170 30L268 106M200 30L298 106"/></g><rect x="37" y="34" width="234" height="68" rx="34" fill="none" stroke="#dc7b48" stroke-width="2"/></svg><figcaption style="text-align:center">공정·검토 개념도</figcaption></figure></section><section class="cv-photo-section"><p class="cv-photo-kicker">FILAMENT WINDING IN PRACTICE</p><h3>실제 복합재 용기 필라멘트와인딩 공정</h3><figure class="cv-photo-frame" style="max-width:450px;margin-inline:auto"><img src="images/composite/winding_user.jpg" alt="필라멘트와인딩 설비에 장착된 탄소섬유 복합재 용기" style="width:100%;max-width:100%;height:auto;max-height:none;margin-inline:auto"><figcaption style="text-align:center">탄소섬유 복합재 용기의 필라멘트와인딩 공정.</figcaption></figure></section><section class="cv-detail-panel"><h2>핵심 검토 항목</h2><div class="cv-detail-points"><article class="cv-detail-point"><h3>적층 설계</h3><p>훕(Hoop)과 헬리컬(Helical) 적층의 역할, 섬유 배치와 형상 연속성을 검토.</p></article><article class="cv-detail-point"><h3>공정 품질</h3><p>섬유 장력, 수지 함침 및 경화 품질, 외관과 공정 이력의 일관성 검토.</p></article><article class="cv-detail-point"><h3>설비·양산 전환</h3><p>필라멘트와인딩 설비 설치와 제작, 시제품 검증, 생산 공정 안정화에 대한 기술 지원.</p></article></div><p class="cv-detail-result">실제 제조 가능성과 구조해석의 가정이 일치하는지 검토하고, 공정별 품질관리의 연결성을 확보하는 데 중점을 둡니다.</p></section><section class="cv-cta"><div><h2>개발·제조기술 컨설팅</h2><p>제품의 요구조건에 맞춰 기술 검토 및 제조·시험 설비 구축을 상담할 수 있습니다.</p></div><a class="button button-contact" href="inquiry.html">기술 문의 →</a></section><div class="cv-pagination"><a class="text-link" href="composite.html">← 전체 기술소개</a><a class="text-link" href="composite-testing.html">다음 기술: 내압·파열·압력반복시험 →</a></div><p class="cv-note">※ 본 페이지는 공개용 기술 소개입니다. 특정 제품의 실제 설계·제조 절차 또는 시험 조건이 아닙니다.</p></main><footer class="footer"><div class="shell footer-inner"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span><p>테스팩 · 기술자료 | 실제 제품 제작·인증·사용을 위한 승인 도면이나 제조 사양이 아닙니다.</p></div></footer>
+</body></html>
