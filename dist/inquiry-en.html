@@ -12,14 +12,15 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>Email Inquiry | TESFAC</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="en.html" aria-label="TESFAC home"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="Main navigation">
-    <a href="en.html#company">TESFAC Capabilities</a>
-    <a href="en.html#equipment">Design Lineup</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">TESFAC Capabilities <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="en.html#company">Company Overview</a><a href="en.html#products">Products</a><a href="en.html#equipment">Design Lineup</a><a href="en.html#contact">Equipment Specifications &amp; Manufacturing Inquiries</a></div></div>
     <a href="guide-en.html">Manufacturing Equipment</a>
     <a href="composite-en.html">Composite Pressure Vessels</a>
     <a href="inquiry-en.html">Contact</a>

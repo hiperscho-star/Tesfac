@@ -127,4 +127,7 @@ export const translations = [
 ["TESFAC Capabilities","Kompetencje TESFAC","TESFACの技術力"],
 ["Manufacturing Equipment","Urządzenia produkcyjne","製作設備"],
 ["Manufacturing Equipment | TESFAC","Urządzenia produkcyjne | TESFAC","製作設備 | TESFAC"]
+,
+["Company Overview","O firmie","会社紹介"],
+["Equipment Specifications &amp; Manufacturing Inquiries","Specyfikacje urządzeń i zapytania produkcyjne","設備仕様・製作のお問い合わせ"]
 ];

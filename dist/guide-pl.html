@@ -12,14 +12,15 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>Urządzenia produkcyjne | TESFAC</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="pl.html" aria-label="Strona główna TESFAC"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="Menu główne">
-    <a href="pl.html#company">Kompetencje TESFAC</a>
-    <a href="pl.html#equipment">Oferta urządzeń</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">Kompetencje TESFAC <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="pl.html#company">O firmie</a><a href="pl.html#products">Produkty</a><a href="pl.html#equipment">Oferta urządzeń</a><a href="pl.html#contact">Specyfikacje urządzeń i zapytania produkcyjne</a></div></div>
     <a href="guide-pl.html" aria-current="page">Urządzenia produkcyjne</a>
     <a href="composite-pl.html">Zbiorniki kompozytowe</a>
     <a href="inquiry-pl.html">Kontakt</a>

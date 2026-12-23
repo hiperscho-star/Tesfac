@@ -12,14 +12,15 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>製作設備 | TESFAC</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="ja.html" aria-label="TESFACホーム"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="メインメニュー">
-    <a href="ja.html#company">TESFACの技術力</a>
-    <a href="ja.html#equipment">設備ラインアップ</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">TESFACの技術力 <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="ja.html#company">会社紹介</a><a href="ja.html#products">製品紹介</a><a href="ja.html#equipment">設備ラインアップ</a><a href="ja.html#contact">設備仕様・製作のお問い合わせ</a></div></div>
     <a href="guide-ja.html" aria-current="page">製作設備</a>
     <a href="composite-ja.html">複合材圧力容器</a>
     <a href="inquiry-ja.html">お問い合わせ</a>

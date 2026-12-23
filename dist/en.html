@@ -12,14 +12,15 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>TESFAC | Pressure Testing and Pressurization Systems</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="en.html" aria-label="TESFAC home"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="Main navigation">
-    <a href="#company">TESFAC Capabilities</a>
-    <a href="#equipment">Design Lineup</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">TESFAC Capabilities <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="#company">Company Overview</a><a href="#products">Products</a><a href="#equipment">Design Lineup</a><a href="#contact">Equipment Specifications &amp; Manufacturing Inquiries</a></div></div>
     <a href="guide-en.html">Manufacturing Equipment</a>
     <a href="composite-en.html">Composite Pressure Vessels</a>
     <a href="inquiry-en.html">Contact</a>
@@ -50,7 +51,7 @@
   <section class="company-intro" id="company" aria-labelledby="company-title">
     <div class="shell">
       <div class="company-copy">
-        <h2 id="company-title">TESFAC Capabilities</h2>
+        <h2 id="company-title">Company Overview</h2>
         <p>TESFAC specializes in high-pressure equipment design and manufacturing, drawing on extensive engineering and research experience.</p>
         <p>We review applicable Korean and international standards, including KB ISO, KGS, EN and ASME, to manufacture pressure equipment to specification. We calculate required wall thicknesses and analyze metal structures in-house.</p>
         <p>We have built small pressure vessels and test equipment in the 1–200 MPa range, gaining experience with performance testing systems for high-pressure products. We also operate in-house test systems.</p>

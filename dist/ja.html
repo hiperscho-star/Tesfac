@@ -12,14 +12,15 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>TESFAC | 耐圧試験・加圧設備</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="ja.html" aria-label="TESFACホーム"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="メインメニュー">
-    <a href="#company">TESFACの技術力</a>
-    <a href="#equipment">設備ラインアップ</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">TESFACの技術力 <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="#company">会社紹介</a><a href="#products">製品紹介</a><a href="#equipment">設備ラインアップ</a><a href="#contact">設備仕様・製作のお問い合わせ</a></div></div>
     <a href="guide-ja.html">製作設備</a>
     <a href="composite-ja.html">複合材圧力容器</a>
     <a href="inquiry-ja.html">お問い合わせ</a>
@@ -50,7 +51,7 @@
   <section class="company-intro" id="company" aria-labelledby="company-title">
     <div class="shell">
       <div class="company-copy">
-        <h2 id="company-title">TESFACの技術力</h2>
+        <h2 id="company-title">会社紹介</h2>
         <p>TESFACは豊富な設計・研究経験を持つ、高圧設備の設計・製作専門企業です。</p>
         <p>KB ISO、KGS、EN、ASMEなどの韓国内外の基準を技術的に検討し、圧力製品の規格に合わせて製作します。必要な肉厚の計算と金属構造の解析も自社で行います。</p>
         <p>1～200 MPa級の小型圧力容器と試験設備を構築し、高圧製品の性能試験設備に関する経験を蓄積してきました。自社試験システムも備えています。</p>

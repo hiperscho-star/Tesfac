@@ -12,14 +12,15 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>메일 문의 | TESFAC</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="./" aria-label="테스팩 홈"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="주 메뉴">
-    <a href="./#company">테스팩 역량</a>
-    <a href="./#equipment">설계라인업</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">테스팩 역량 <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="index.html#company">회사소개</a><a href="index.html#products">제품소개</a><a href="index.html#equipment">설계라인업</a><a href="index.html#contact">설비사양 및 제작문의</a></div></div>
     <a href="guide.html">제작설비</a>
     <a href="composite.html">복합재 용기</a>
     <a href="inquiry.html">고객상담</a>

@@ -1,0 +1,13 @@
+
+.cap-dropdown{position:relative;flex:0 0 auto}
+.cap-trigger{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:.5rem 0;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.cap-trigger span{font-size:.75em;color:var(--accent-dark)}
+.cap-trigger:hover,.cap-trigger[aria-expanded="true"]{color:var(--accent-dark)}
+.cap-trigger:focus-visible,.cap-list a:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
+.cap-list{display:none;position:absolute;top:100%;left:0;min-width:225px;max-width:min(390px,calc(100vw - 40px));z-index:1000;background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-top:3px solid var(--accent,#f9864c);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:6px 0;text-align:left;white-space:normal}
+.cap-dropdown[data-open="true"] .cap-list{display:block}
+.topbar-inner>nav .cap-list a{display:block;padding:12px 17px;font-size:.91rem;line-height:1.35;white-space:normal}
+.cap-list a:hover,.cap-list a:focus-visible{background:#f5f4ef;color:var(--accent-dark)}
+.topbar{position:relative;z-index:30}
+@media(max-width:1030px){.cap-list{left:0;max-width:min(330px,calc(100vw - 36px))}}
+@media(max-width:430px){.cap-trigger{padding:10px 0}}

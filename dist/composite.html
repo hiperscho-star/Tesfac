@@ -309,13 +309,14 @@ html:lang(ja) { line-break: strict; }
 @media(max-width:380px){.cv-reference-grid{grid-template-columns:1fr}}
 </style>
 <meta name="description" content="테스팩의 20여 년 복합재 압력용기 설계·제조 경험. 알루미늄 라이너, 필라멘트와인딩, 압력시험, Abaqus 구조해석 및 인증 기술 지원."><link rel="canonical" href="https://tesfac.vercel.app/composite.html"><link rel="alternate" hreflang="ko" href="https://tesfac.vercel.app/composite.html"><link rel="alternate" hreflang="en" href="https://tesfac.vercel.app/composite-en.html"><link rel="alternate" hreflang="pl" href="https://tesfac.vercel.app/composite-pl.html"><link rel="alternate" hreflang="ja" href="https://tesfac.vercel.app/composite-ja.html"><link rel="alternate" hreflang="x-default" href="https://tesfac.vercel.app/composite.html">
+<link rel="stylesheet" href="capabilities-nav.css">
+<script src="capabilities-nav.js" defer></script>
 </head>
 <body>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="index.html" aria-label="테스팩 홈"><span class="wordmark"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>TESFAC</span></a>
   <nav aria-label="주 메뉴">
-    <a href="index.html#company">테스팩 역량</a>
-    <a href="index.html#equipment">설계라인업</a>
+    <div class="cap-dropdown"><button class="cap-trigger" type="button" aria-expanded="false" aria-controls="cap-menu">테스팩 역량 <span aria-hidden="true">▾</span></button><div class="cap-list" id="cap-menu"><a href="index.html#company">회사소개</a><a href="index.html#products">제품소개</a><a href="index.html#equipment">설계라인업</a><a href="index.html#contact">설비사양 및 제작문의</a></div></div>
     <a href="guide.html">제작설비</a>
     <a class="cv-nav-current" aria-current="page" href="composite.html">복합재 용기</a>
     <a href="inquiry.html">고객상담</a>
