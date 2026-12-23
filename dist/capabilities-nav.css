@@ -11,3 +11,7 @@
 .topbar{position:relative;z-index:30}
 @media(max-width:1030px){.cap-list{left:0;max-width:min(330px,calc(100vw - 36px))}}
 @media(max-width:430px){.cap-trigger{padding:10px 0}}
+
+.cap-list{width:max-content;max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}
+.cap-trigger[aria-current="page"]{color:var(--accent-dark)}
+.cap-list a[aria-current="page"]{color:var(--accent-dark);background:#f5f4ef}

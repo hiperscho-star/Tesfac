@@ -35,7 +35,7 @@ for(const [type,files] of Object.entries(pages)){
     for(const entries of Object.values(pages)) {
       html=html.replaceAll('href="'+entries.en, 'href="'+entries[locale]);
     }
-    html=html.replaceAll('href="composite-en.html"', 'href="composite-'+locale+'.html"');
+    for(const section of ['composite','composite-liner','composite-winding','composite-testing','composite-analysis','composite-certification']) html=html.replaceAll('href="'+section+'-en.html"','href="'+section+'-'+locale+'.html"');
     html=html.replace(/(<link rel="canonical" href=")[^"]+"/,'$1'+origin+files[locale]+'"');
     fs.writeFileSync("dist/"+files[locale],html);
   }

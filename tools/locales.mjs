@@ -130,4 +130,12 @@ export const translations = [
 ,
 ["Company Overview","O firmie","会社紹介"],
 ["Equipment Specifications &amp; Manufacturing Inquiries","Specyfikacje urządzeń i zapytania produkcyjne","設備仕様・製作のお問い合わせ"]
+,
+["All Manufacturing Equipment","Wszystkie urządzenia produkcyjne","製作設備一覧"],
+["All Capabilities","Przegląd technologii","技術概要"],
+["Aluminium Liner Manufacturing","Produkcja linerów aluminiowych","アルミニウムライナー製造工程"],
+["Filament Winding","Proces nawijania włókien (Filament Winding)","フィラメントワインディング製造工程"],
+["Proof Pressure, Burst and Pressure Cycling Tests","Próby ciśnieniowe, rozerwania i cykliczne","耐圧・破裂・繰返し加圧試験"],
+["Composite Pressure Vessel Structural Analysis","Analiza konstrukcji zbiorników kompozytowych","複合材圧力容器の構造解析"],
+["Certification and Technical Review","Certyfikacja krajowa i międzynarodowa oraz ocena techniczna","国内外の認証・技術検討"]
 ];
