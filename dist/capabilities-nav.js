@@ -8,6 +8,7 @@ menus.forEach(menu=>{
  controllers.set(menu,setOpen);
  menu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setOpen(true)});
  menu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!menu.contains(document.activeElement))setOpen(false)});
+ menu.querySelector('.cap-title').addEventListener('click',()=>setOpen(false));
  btn.addEventListener('click',()=>{if(pinned){setOpen(false)}else{setOpen(true);pinned=true;}});
  btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setOpen(true);pinned=true;first.focus()}});
  menu.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false);btn.focus()}});
