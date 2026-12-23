@@ -1,4 +1,5 @@
 export const translations = [
+["Composite Pressure Vessels","Zbiorniki kompozytowe","複合材圧力容器"],
 ["TESFAC | Pressure Testing and Pressurization Systems","TESFAC | Systemy prób ciśnieniowych","TESFAC | 耐圧試験・加圧設備"],
 ["Skip to content","Przejdź do treści","本文へ移動"],
 ["About","O firmie","会社紹介"],

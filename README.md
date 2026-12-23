@@ -23,3 +23,11 @@
 `dist/index.html`을 브라우저에서 열어 변경 사항을 확인할 수 있습니다. 온라인 사이트에 적용하려면 같은 Sites 프로젝트에 새 버전을 배포합니다.
 
 회사소개 배경 이미지 출처는 [Gerd Altmann · Pixabay](https://pixabay.com/illustrations/circuit-board-abstract-background-6961316/)입니다. [Pixabay Content License](https://pixabay.com/service/license-summary/)
+
+## 공식 홈페이지 배포
+
+- 정식 공개 주소: https://tesfac.vercel.app/
+- tesfac-site/dist가 운영 소스입니다. 4개 언어 홈·복합재 용기 및 세부 페이지를 유지합니다.
+- 변경 사항 검증 후 GitHub의 origin/main에 커밋을 푸시해야 Vercel 운영 사이트가 갱신됩니다. ChatGPT Sites 배포만으로 Vercel은 갱신되지 않습니다.
+- 배포 완료 시 Vercel 주소의 홈 메뉴, 한국어·영어·폴란드어·일본어 복합재 페이지, 이미지, 사이트맵 응답을 확인합니다.
+- 비공개 원본 해석·외부 규격 표지 파일은 공개 디렉터리에 넣지 않으며, 규격명 카드와 공식 링크만 사용합니다.

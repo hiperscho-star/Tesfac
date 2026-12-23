@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { translations } from "./locales.mjs";
 
-const origin = "https://tesfac.sugarysloth515.chatgpt.site/";
+const origin = "https://tesfac.vercel.app/";
 const pages = {
   home: {ko:"index.html",en:"en.html",pl:"pl.html",ja:"ja.html"},
   guide: {ko:"guide.html",en:"guide-en.html",pl:"guide-pl.html",ja:"guide-ja.html"},
@@ -35,6 +35,7 @@ for(const [type,files] of Object.entries(pages)){
     for(const entries of Object.values(pages)) {
       html=html.replaceAll('href="'+entries.en, 'href="'+entries[locale]);
     }
+    html=html.replaceAll('href="composite-en.html"', 'href="composite-'+locale+'.html"');
     html=html.replace(/(<link rel="canonical" href=")[^"]+"/,'$1'+origin+files[locale]+'"');
     fs.writeFileSync("dist/"+files[locale],html);
   }

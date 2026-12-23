@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tesfac.sugarysloth515.chatgpt.site/sitemap.xml
+Sitemap: https://tesfac.vercel.app/sitemap.xml
