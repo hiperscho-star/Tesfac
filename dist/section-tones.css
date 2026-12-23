@@ -1,0 +1,37 @@
+/* TESFAC: individual capability color panels, same scheme in each language. */
+.guide-section#buffer,
+.cv-cap-grid>.cv-cap:nth-child(1),.cv-detail-block#detail-liner,[data-tech-tone="liner"]{--section-tint:#e6f0f6;--section-edge:#99b9cb}
+.guide-section#manual,
+.cv-cap-grid>.cv-cap:nth-child(2),.cv-detail-block#detail-winding,[data-tech-tone="winding"]{--section-tint:#f7eddf;--section-edge:#d4b78e}
+.guide-section#proof,
+.cv-cap-grid>.cv-cap:nth-child(3),.cv-detail-block#detail-testing,[data-tech-tone="testing"]{--section-tint:#e6f0e8;--section-edge:#a2bda7}
+.guide-section#leak,
+.cv-cap-grid>.cv-cap:nth-child(4),.cv-detail-block#detail-analysis,[data-tech-tone="analysis"]{--section-tint:#eeeaf5;--section-edge:#b3a6ca}
+.guide-section#burst,
+.cv-cap-grid>.cv-cap:nth-child(5),.cv-detail-block#detail-certification,[data-tech-tone="certification"]{--section-tint:#f7eae5;--section-edge:#d7b2a5}
+.guide-section#structural{--section-tint:#e5f0ef;--section-edge:#9ebfba}
+.guide-section#commissioned-test{--section-tint:#f5f0df;--section-edge:#c9c08f}
+.guide-section[id],.cv-detail-block[id]{
+  background:var(--section-tint,var(--paper));border:1px solid var(--section-edge,var(--line));border-left:5px solid var(--section-edge,var(--line));
+  padding:clamp(19px,3vw,35px);margin:0 0 24px;scroll-margin-top:20px;min-width:0;
+}
+.guide-section:last-child{padding-bottom:clamp(19px,3vw,35px);margin-bottom:0}
+.guide-section:target,.cv-detail-block:target{border-top-color:var(--accent-dark);box-shadow:0 0 0 2px rgba(168,64,23,.14)}
+.cv-detail-block .cv-photo-section{background:transparent}
+.cv-cap-grid>.cv-cap{
+  background:var(--section-tint,#fff);border:1px solid var(--section-edge,var(--line));border-top:4px solid var(--section-edge,var(--line));
+}
+.cv-cap-grid>.cv-cap .cv-cap-visual{background:rgba(255,255,255,.52)}
+body[data-tech-tone] main>.cv-detail,
+body[data-tech-tone] main>.cv-photo-section,
+body[data-tech-tone] main>.cv-detail-panel{
+  background:var(--section-tint);border:1px solid var(--section-edge);border-left:5px solid var(--section-edge);
+  margin-bottom:20px;padding:clamp(18px,3vw,32px);
+}
+body[data-tech-tone] .cv-detail .cv-cap-visual{background:rgba(255,255,255,.52)}
+body[data-tech-tone] .cv-detail-point{background:rgba(255,255,255,.76)}
+@media(max-width:700px){.guide-section[id],.cv-detail-block[id]{margin-bottom:16px;padding:17px;border-left-width:4px}.guide-section:last-child{padding-bottom:17px}body[data-tech-tone] main>.cv-detail,body[data-tech-tone] main>.cv-photo-section,body[data-tech-tone] main>.cv-detail-panel{padding:17px;border-left-width:4px}}
+
+/* PHOTO CAPTIONS: center photo titles and use a dark, strong color. */
+figure:not(.hero-visual) figcaption{ text-align:center; color:#252b29; font-weight:700; }
+figure:not(.hero-visual) figcaption strong{ color:#252b29; font-weight:800; }
