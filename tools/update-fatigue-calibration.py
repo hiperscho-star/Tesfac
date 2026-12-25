@@ -31,7 +31,8 @@ DATA = {
 'lines':['18개 용기 실제 압력 반복시험수행', '자긴압력에 따라 실제와 해석 반복수명 결과 도출', '신뢰성 있는 이론 및 예측 기법 축적'],
 'foot':'자료점별 편차가 있으며, 최종 제품 성능은 해당 제품 실물 시험 및 인증 절차로 확인합니다.',
 'heading':'자긴압력별 용기 반복 압력 수명예측 : 실제 반복데이터 비교분석',
-'caption':'실측 18개 자료점의 사후 재보정 결과: MAPE 10.98%, 한 점 제외 교차검증 평균 오차 12.95%. 평균 오차는 모든 시험점의 오차 범위를 뜻하지 않으며, 독립 검증 또는 제품별 수명 보증이 아닙니다. 상대 척도로 표시한 비교이며 실제 압력·수명 수치는 공개하지 않습니다.',
+'caption':'실측 18개 자료점의 사후 재보정 결과: 실측 보정 평균오차(MAPE) 10.98%, 한 점 제외 교차검증 평균오차(LOO) 12.95%. 상대 척도로 표시한 비교이며 실제 압력·수명 수치는 공개하지 않습니다.',
+'mape_label':'실측 보정 평균오차 (MAPE)','loo_label':'한 점 제외 교차검증 평균오차 (LOO)',
 'alt':'Type III 용기 단면 개념도 및 18개 실측 자료점의 재보정 오차 비교'},
 'en': {
 'head':'Type III composite vessels · cyclic fatigue study',
@@ -47,7 +48,8 @@ DATA = {
 'lines':['Actual pressure cycling tests on 18 vessels', 'Measured and predicted lives by autofrettage pressure', 'Building reliable theoretical and predictive methods'],
 'foot':'Individual deviations remain; final vessel performance must be confirmed by product-specific physical tests and certification.',
 'heading':'Cyclic-pressure life prediction by autofrettage pressure: comparison with actual test data',
-'caption':'Retrospective recalibration against 18 measured test points: MAPE 10.98%, mean leave-one-out cross-validation error 12.95%. Mean errors do not bound individual errors. This is not independent validation or a service-life guarantee for any product. The trend is shown on relative scales without disclosing pressure or cycle-count values.',
+'caption':'Retrospective recalibration against 18 measured test points: mean absolute percentage error of fit (MAPE) 10.98%, mean leave-one-out cross-validation error (LOO) 12.95%. The trend is shown on relative scales without disclosing pressure or cycle-count values.',
+'mape_label':'Mean fitting error (MAPE)','loo_label':'Mean leave-one-out CV error (LOO)',
 'alt':'Type III vessel schematic and error metrics for retrospective calibration against 18 actual cyclic-test points'},
 'pl': {
 'head':'Zbiorniki kompozytowe typu III · badanie trwałości',
@@ -63,7 +65,8 @@ DATA = {
 'lines':['Rzeczywiste próby cykliczne 18 zbiorników', 'Trwałość zmierzona i obliczona wg ciśnienia autofretażu', 'Rozwój wiarygodnych metod teoretycznych i prognoz'],
 'foot':'Występują odchylenia poszczególnych wyników; ostateczne właściwości wymagają badań i certyfikacji konkretnego wyrobu.',
 'heading':'Prognoza trwałości zmęczeniowej zależnie od ciśnienia autofretażu: porównanie z rzeczywistymi próbami',
-'caption':'Ponowna kalibracja retrospektywna na podstawie 18 punktów pomiarowych: MAPE 10,98%, średni błąd walidacji z pominięciem jednej próby 12,95%. Średnia nie wyznacza granic błędów jednostkowych. Nie jest to niezależna walidacja ani gwarancja trwałości produktu. Wykres przedstawia skalę względną bez ujawniania wartości ciśnienia i liczby cykli.',
+'caption':'Ponowna kalibracja retrospektywna na podstawie 18 punktów pomiarowych: średni bezwzględny błąd procentowy dopasowania (MAPE) 10,98%, średni błąd walidacji z pominięciem jednej próby (LOO) 12,95%. Wykres przedstawia skalę względną bez ujawniania wartości ciśnienia i liczby cykli.',
+'mape_label':'Średni błąd dopasowania (MAPE)','loo_label':'Średni błąd walidacji krzyżowej (LOO)',
 'alt':'Schemat przekroju zbiornika typu III i wskaźniki błędów ponownej kalibracji na 18 punktach rzeczywistych prób'},
 'ja': {
 'head':'Type III 複合材容器・自緊圧力別の繰返し寿命研究',
@@ -79,7 +82,8 @@ DATA = {
 'lines':['18本の容器で実際の繰返し加圧試験を実施', '自緊圧力別に実測・解析の繰返し寿命を算出', '信頼性のある理論と予測技術を蓄積'],
 'foot':'個々の誤差は残るため、最終性能は対象製品の実物試験と認証手順によって確認する必要があります。',
 'heading':'自緊圧力別の容器繰返し圧力寿命予測：実際の繰返し試験データとの比較分析',
-'caption':'実測18データ点による事後再校正の結果：MAPE 10.98%、1点除外交差検証の平均誤差12.95%。平均誤差は個別誤差の上限を意味せず、独立検証や製品寿命の保証ではありません。 相対尺度で表示し、実際の圧力・寿命の数値は公開していません。',
+'caption':'実測18データ点による事後再校正の結果：実測校正の平均誤差（MAPE）10.98%、1点除外交差検証の平均誤差（LOO）12.95%。 相対尺度で表示し、実際の圧力・寿命の数値は公開していません。',
+'mape_label':'実測校正の平均誤差（MAPE）','loo_label':'1点除外交差検証の平均誤差（LOO）',
 'alt':'Type III容器断面の概念図と実測18データ点に基づく再校正の誤差指標'}
 }
 W,H=1600,940
@@ -140,8 +144,9 @@ def image(locale, a):
     txt(1048,542,a['result'],27,c='#d5e4db',strong=True,maxw=459)
     m='10,98%' if locale=='pl' else '10.98%'
     txt(1048,597,m,67,c='#ffb681',strong=True,maxw=457)
-    txt(1048,681,'MAPE · LOO '+('12,95%' if locale=='pl' else '12.95%'),25,c='white',strong=True,maxw=455)
-    d.line((1049,725,1505,725),fill='#48695b',width=2)
+    txt(1048,671,a['mape_label'],23,c='white',strong=True,maxw=455)
+    txt(1048,705,a['loo_label']+' '+('12,95%' if locale=='pl' else '12.95%'),23,c='white',strong=True,maxw=455)
+    d.line((1049,736,1505,736),fill='#48695b',width=2)
     for i,line in enumerate(a['lines']):
         txt(1048,743+i*37,line,20,c='white',maxw=458)
     txt(60,903,a['foot'],21,c='#51675e',maxw=1480)
@@ -155,7 +160,7 @@ for loc,a in DATA.items():
         token=f'images/composite/fatigue_life_{loc}.png'
         # Only the targeted figure is revised; all other visuals and text stay intact.
         pattern=r'(<figure class="cv-photo-frame"><h3>)[^<]*(</h3><div class="cv-analysis-media"><a href=")'+re.escape(token)+r'(?:\?[^"]*)?(" target="_blank" rel="noopener"><img src=")'+re.escape(token)+r'(?:\?[^"]*)?(" alt=")[^"]*("></a></div><figcaption>)[^<]*(</figcaption></figure>)'
-        def sub(m):return m[1]+a['heading']+m[2]+token+'?v=20261226-calibration4'+m[3]+token+'?v=20261226-calibration4'+m[4]+a['alt']+m[5]+a['caption']+m[6]
+        def sub(m):return m[1]+a['heading']+m[2]+token+'?v=20261226-calibration5'+m[3]+token+'?v=20261226-calibration5'+m[4]+a['alt']+m[5]+a['caption']+m[6]
         new,n=re.subn(pattern,sub,s)
         assert n==1, str(fp)+': '+str(n)
         fp.write_text(new,encoding='utf-8',newline='')
