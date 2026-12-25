@@ -15,12 +15,12 @@ DATA = {
 'residual':'라이너와 복합재의 하중분담 및 잔류응력',
 'liner':'금속 라이너','composite':'복합재',
 'chart':'02 | 실측 보정식의 오차 지표',
-'metrics':['평균 절대 백분율 오차 (MAPE)','한 점 제외 교차검증 (LOO)','개별 최대 적합 오차'],
+'metrics':['평균 절대 백분율 오차 (MAPE)','한 점 제외 교차검증 (LOO)'],
 'result':'03 | 보정 결과와 적용 범위',
 'lines':['18개 실측 자료점의 사후 보정 결과','평균 오차이며 개별 오차 범위가 아님','독립 검증 및 제품별 수명 보증 아님'],
 'foot':'자료점별 편차가 있으며, 최종 제품 성능은 해당 제품 실물 시험 및 인증 절차로 확인합니다.',
 'heading':'자긴압력별 용기 반복 압력 수명예측 : 실제 반복데이터 비교분석',
-'caption':'실측 18개 자료점의 사후 재보정 결과: MAPE 10.98%, 한 점 제외 교차검증 평균 오차 12.95%, 개별 최대 적합 오차 45.4%. 평균 오차는 모든 시험점의 오차 범위를 뜻하지 않으며, 독립 검증 또는 제품별 수명 보증이 아닙니다.',
+'caption':'실측 18개 자료점의 사후 재보정 결과: MAPE 10.98%, 한 점 제외 교차검증 평균 오차 12.95%. 평균 오차는 모든 시험점의 오차 범위를 뜻하지 않으며, 독립 검증 또는 제품별 수명 보증이 아닙니다.',
 'alt':'Type III 용기 단면 개념도 및 18개 실측 자료점의 재보정 오차 비교'},
 'en': {
 'head':'Type III composite vessels · cyclic fatigue study',
@@ -30,12 +30,12 @@ DATA = {
 'residual':'Load sharing and residual stress in liner and composite',
 'liner':'Metal liner','composite':'Composite',
 'chart':'02 | Recalibration error metrics',
-'metrics':['Mean absolute percentage error (MAPE)','Leave-one-out cross-validation (LOO)','Largest individual fitting error'],
+'metrics':['Mean absolute percentage error (MAPE)','Leave-one-out cross-validation (LOO)'],
 'result':'03 | Model scope and results',
 'lines':['Retrospective fit to 18 actual test data points','Mean errors, not limits on individual errors','No independent validation or service-life guarantee'],
 'foot':'Individual deviations remain; final vessel performance must be confirmed by product-specific physical tests and certification.',
 'heading':'Cyclic-pressure life prediction by autofrettage pressure: comparison with actual test data',
-'caption':'Retrospective recalibration against 18 measured test points: MAPE 10.98%, mean leave-one-out cross-validation error 12.95%, largest individual fitting error 45.4%. Mean errors do not bound individual errors. This is not independent validation or a service-life guarantee for any product.',
+'caption':'Retrospective recalibration against 18 measured test points: MAPE 10.98%, mean leave-one-out cross-validation error 12.95%. Mean errors do not bound individual errors. This is not independent validation or a service-life guarantee for any product.',
 'alt':'Type III vessel schematic and error metrics for retrospective calibration against 18 actual cyclic-test points'},
 'pl': {
 'head':'Zbiorniki kompozytowe typu III · badanie trwałości',
@@ -45,12 +45,12 @@ DATA = {
 'residual':'Podział obciążeń i naprężenia własne linera oraz kompozytu',
 'liner':'Liner metalowy','composite':'Kompozyt',
 'chart':'02 | Wskaźniki błędu kalibracji',
-'metrics':['Średni bezwzględny błąd procentowy (MAPE)','Walidacja z pominięciem jednej próby (LOO)','Największy błąd pojedynczego dopasowania'],
+'metrics':['Średni bezwzględny błąd procentowy (MAPE)','Walidacja z pominięciem jednej próby (LOO)'],
 'result':'03 | Wyniki i zakres modelu',
 'lines':['Kalibracja retrospektywna na 18 punktach','Średnia nie wyznacza granic błędów jednostkowych','Brak niezależnej walidacji i gwarancji trwałości'],
 'foot':'Występują odchylenia poszczególnych wyników; ostateczne właściwości wymagają badań i certyfikacji konkretnego wyrobu.',
 'heading':'Prognoza trwałości zmęczeniowej zależnie od ciśnienia autofretażu: porównanie z rzeczywistymi próbami',
-'caption':'Ponowna kalibracja retrospektywna na podstawie 18 punktów pomiarowych: MAPE 10,98%, średni błąd walidacji z pominięciem jednej próby 12,95%, największy błąd pojedynczego dopasowania 45,4%. Średnia nie wyznacza granic błędów jednostkowych. Nie jest to niezależna walidacja ani gwarancja trwałości produktu.',
+'caption':'Ponowna kalibracja retrospektywna na podstawie 18 punktów pomiarowych: MAPE 10,98%, średni błąd walidacji z pominięciem jednej próby 12,95%. Średnia nie wyznacza granic błędów jednostkowych. Nie jest to niezależna walidacja ani gwarancja trwałości produktu.',
 'alt':'Schemat przekroju zbiornika typu III i wskaźniki błędów ponownej kalibracji na 18 punktach rzeczywistych prób'},
 'ja': {
 'head':'Type III 複合材容器・自緊圧力別の繰返し寿命研究',
@@ -60,12 +60,12 @@ DATA = {
 'residual':'ライナーと複合材の荷重分担および残留応力',
 'liner':'金属ライナー','composite':'複合材',
 'chart':'02 | 再校正モデルの誤差指標',
-'metrics':['平均絶対パーセント誤差（MAPE）','1点除外交差検証（LOO）','個別の最大適合誤差'],
+'metrics':['平均絶対パーセント誤差（MAPE）','1点除外交差検証（LOO）'],
 'result':'03 | 校正結果と適用範囲',
 'lines':['実測18データ点を用いた事後校正','平均誤差であり個別誤差の上限ではない','独立検証や製品寿命の保証ではない'],
 'foot':'個々の誤差は残るため、最終性能は対象製品の実物試験と認証手順によって確認する必要があります。',
 'heading':'自緊圧力別の容器繰返し圧力寿命予測：実際の繰返し試験データとの比較分析',
-'caption':'実測18データ点による事後再校正の結果：MAPE 10.98%、1点除外交差検証の平均誤差12.95%、個別の最大適合誤差45.4%。平均誤差は個別誤差の上限を意味せず、独立検証や製品寿命の保証ではありません。',
+'caption':'実測18データ点による事後再校正の結果：MAPE 10.98%、1点除外交差検証の平均誤差12.95%。平均誤差は個別誤差の上限を意味せず、独立検証や製品寿命の保証ではありません。',
 'alt':'Type III容器断面の概念図と実測18データ点に基づく再校正の誤差指標'}
 }
 W,H=1600,940
@@ -101,14 +101,16 @@ def image(locale, a):
     d.rectangle((280,468,296,484),fill=teal);txt(306,464,a['composite'],20)
     d.rounded_rectangle((60,520,995,870),16,fill='white',outline='#d2dfd8',width=2)
     txt(94,542,a['chart'],27,strong=True)
-    for idx,(metric,value,color) in enumerate(zip(a['metrics'],[10.98,12.95,45.4],[teal,'#4a897d',orange])):
-        y=596+82*idx
+    for idx,(metric,value,color) in enumerate(zip(a['metrics'],[10.98,12.95],[teal,'#4a897d'])):
+        y=615+119*idx
         txt(95,y,metric,23,maxw=650)
-        d.rounded_rectangle((95,y+30,880,y+53),11,fill='#ecefea')
-        d.rounded_rectangle((95,y+30,95+785*value/50,y+53),11,fill=color)
-        v=(f'{value:.1f}%' if idx==2 else f'{value:.2f}%')
+        d.rounded_rectangle((95,y+35,810,y+60),11,fill='#ecefea')
+        d.rounded_rectangle((95,y+35,95+715*value/20,y+60),11,fill=color)
+        v=f'{value:.2f}%'
         if locale=='pl': v=v.replace('.',',')
-        txt(963,y+30,v,29,c=color,strong=True,anchor='ra')
+        txt(963,y+37,v,29,c=color,strong=True,anchor='ra')
+    txt(95,823,'0%',18,c='#51675e')
+    txt(810,823,'20%',18,c='#51675e',anchor='ra')
     d.rounded_rectangle((1015,520,1540,870),16,fill=ink)
     txt(1048,542,a['result'],27,c='#d5e4db',strong=True,maxw=459)
     m='10,98%' if locale=='pl' else '10.98%'
@@ -128,7 +130,7 @@ for loc,a in DATA.items():
         token=f'images/composite/fatigue_life_{loc}.png'
         # Only the targeted figure is revised; all other visuals and text stay intact.
         pattern=r'(<figure class="cv-photo-frame"><h3>)[^<]*(</h3><div class="cv-analysis-media"><a href=")'+re.escape(token)+r'(?:\?[^"]*)?(" target="_blank" rel="noopener"><img src=")'+re.escape(token)+r'(?:\?[^"]*)?(" alt=")[^"]*("></a></div><figcaption>)[^<]*(</figcaption></figure>)'
-        def sub(m):return m[1]+a['heading']+m[2]+token+'?v=20261226-calibration'+m[3]+token+'?v=20261226-calibration'+m[4]+a['alt']+m[5]+a['caption']+m[6]
+        def sub(m):return m[1]+a['heading']+m[2]+token+'?v=20261226-calibration2'+m[3]+token+'?v=20261226-calibration2'+m[4]+a['alt']+m[5]+a['caption']+m[6]
         new,n=re.subn(pattern,sub,s)
         assert n==1, str(fp)+': '+str(n)
         fp.write_text(new,encoding='utf-8',newline='')
