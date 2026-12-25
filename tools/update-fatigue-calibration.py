@@ -28,7 +28,7 @@ DATA = {
 'legend1':'실측 자료점','legend2':'보정 모델','ylabel':'반복수명','xlabel':'자긴압력 (상대 변화)',
 'metrics':['평균 절대 백분율 오차 (MAPE)','한 점 제외 교차검증 (LOO)'],
 'result':'03 | 보정 결과와 적용 범위',
-'lines':['18개 실측 자료점의 사후 보정 결과','평균 오차이며 개별 오차 범위가 아님','독립 검증 및 제품별 수명 보증 아님'],
+'lines':['18개 용기 실제 압력 반복시험수행', '자긴압력에 따라 실제와 해석 반복수명 결과 도출', '신뢰성 있는 이론 및 예측 기법 축적'],
 'foot':'자료점별 편차가 있으며, 최종 제품 성능은 해당 제품 실물 시험 및 인증 절차로 확인합니다.',
 'heading':'자긴압력별 용기 반복 압력 수명예측 : 실제 반복데이터 비교분석',
 'caption':'실측 18개 자료점의 사후 재보정 결과: MAPE 10.98%, 한 점 제외 교차검증 평균 오차 12.95%. 평균 오차는 모든 시험점의 오차 범위를 뜻하지 않으며, 독립 검증 또는 제품별 수명 보증이 아닙니다. 상대 척도로 표시한 비교이며 실제 압력·수명 수치는 공개하지 않습니다.',
@@ -44,7 +44,7 @@ DATA = {
 'legend1':'Measured data','legend2':'Recalibrated model','ylabel':'Cyclic life','xlabel':'Autofrettage pressure (relative change)',
 'metrics':['Mean absolute percentage error (MAPE)','Leave-one-out cross-validation (LOO)'],
 'result':'03 | Model scope and results',
-'lines':['Retrospective fit to 18 actual test data points','Mean errors, not limits on individual errors','No independent validation or service-life guarantee'],
+'lines':['Actual pressure cycling tests on 18 vessels', 'Measured and predicted lives by autofrettage pressure', 'Building reliable theoretical and predictive methods'],
 'foot':'Individual deviations remain; final vessel performance must be confirmed by product-specific physical tests and certification.',
 'heading':'Cyclic-pressure life prediction by autofrettage pressure: comparison with actual test data',
 'caption':'Retrospective recalibration against 18 measured test points: MAPE 10.98%, mean leave-one-out cross-validation error 12.95%. Mean errors do not bound individual errors. This is not independent validation or a service-life guarantee for any product. The trend is shown on relative scales without disclosing pressure or cycle-count values.',
@@ -60,7 +60,7 @@ DATA = {
 'legend1':'Punkty pomiarowe','legend2':'Model po kalibracji','ylabel':'Trwałość','xlabel':'Ciśnienie autofretażu (zmiana względna)',
 'metrics':['Średni bezwzględny błąd procentowy (MAPE)','Walidacja z pominięciem jednej próby (LOO)'],
 'result':'03 | Wyniki i zakres modelu',
-'lines':['Kalibracja retrospektywna na 18 punktach','Średnia nie wyznacza granic błędów jednostkowych','Brak niezależnej walidacji i gwarancji trwałości'],
+'lines':['Rzeczywiste próby cykliczne 18 zbiorników', 'Trwałość zmierzona i obliczona wg ciśnienia autofretażu', 'Rozwój wiarygodnych metod teoretycznych i prognoz'],
 'foot':'Występują odchylenia poszczególnych wyników; ostateczne właściwości wymagają badań i certyfikacji konkretnego wyrobu.',
 'heading':'Prognoza trwałości zmęczeniowej zależnie od ciśnienia autofretażu: porównanie z rzeczywistymi próbami',
 'caption':'Ponowna kalibracja retrospektywna na podstawie 18 punktów pomiarowych: MAPE 10,98%, średni błąd walidacji z pominięciem jednej próby 12,95%. Średnia nie wyznacza granic błędów jednostkowych. Nie jest to niezależna walidacja ani gwarancja trwałości produktu. Wykres przedstawia skalę względną bez ujawniania wartości ciśnienia i liczby cykli.',
@@ -76,7 +76,7 @@ DATA = {
 'legend1':'実測データ点','legend2':'再校正モデル','ylabel':'繰返し寿命','xlabel':'自緊圧力（相対変化）',
 'metrics':['平均絶対パーセント誤差（MAPE）','1点除外交差検証（LOO）'],
 'result':'03 | 校正結果と適用範囲',
-'lines':['実測18データ点を用いた事後校正','平均誤差であり個別誤差の上限ではない','独立検証や製品寿命の保証ではない'],
+'lines':['18本の容器で実際の繰返し加圧試験を実施', '自緊圧力別に実測・解析の繰返し寿命を算出', '信頼性のある理論と予測技術を蓄積'],
 'foot':'個々の誤差は残るため、最終性能は対象製品の実物試験と認証手順によって確認する必要があります。',
 'heading':'自緊圧力別の容器繰返し圧力寿命予測：実際の繰返し試験データとの比較分析',
 'caption':'実測18データ点による事後再校正の結果：MAPE 10.98%、1点除外交差検証の平均誤差12.95%。平均誤差は個別誤差の上限を意味せず、独立検証や製品寿命の保証ではありません。 相対尺度で表示し、実際の圧力・寿命の数値は公開していません。',
@@ -155,7 +155,7 @@ for loc,a in DATA.items():
         token=f'images/composite/fatigue_life_{loc}.png'
         # Only the targeted figure is revised; all other visuals and text stay intact.
         pattern=r'(<figure class="cv-photo-frame"><h3>)[^<]*(</h3><div class="cv-analysis-media"><a href=")'+re.escape(token)+r'(?:\?[^"]*)?(" target="_blank" rel="noopener"><img src=")'+re.escape(token)+r'(?:\?[^"]*)?(" alt=")[^"]*("></a></div><figcaption>)[^<]*(</figcaption></figure>)'
-        def sub(m):return m[1]+a['heading']+m[2]+token+'?v=20261226-calibration3'+m[3]+token+'?v=20261226-calibration3'+m[4]+a['alt']+m[5]+a['caption']+m[6]
+        def sub(m):return m[1]+a['heading']+m[2]+token+'?v=20261226-calibration4'+m[3]+token+'?v=20261226-calibration4'+m[4]+a['alt']+m[5]+a['caption']+m[6]
         new,n=re.subn(pattern,sub,s)
         assert n==1, str(fp)+': '+str(n)
         fp.write_text(new,encoding='utf-8',newline='')
